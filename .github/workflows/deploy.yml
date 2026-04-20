@@ -65,6 +65,9 @@ jobs:
           port: ${{ secrets.SSH_PORT }}
           script: |
             cd ${{ secrets.SSH_APP_DIR }}
+            mkdir -p storage/framework/{cache,sessions,views}
+            mkdir -p storage/logs
+            mkdir -p bootstrap/cache
             php artisan migrate --force
             php artisan config:cache
             php artisan route:cache
