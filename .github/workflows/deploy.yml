@@ -35,10 +35,6 @@ jobs:
       - name: Build frontend assets
         run: npm run build
 
-      - name: Prepare .env file
-        run: |
-          echo "${{ secrets.ENV_FILE }}" > .env
-
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -49,6 +45,7 @@ jobs:
           exclude: |
             **/.git*
             **/.git*/**
+            .env
             .env.example
             node_modules/**
             tests/**
