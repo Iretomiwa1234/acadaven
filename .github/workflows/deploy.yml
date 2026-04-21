@@ -65,7 +65,9 @@ jobs:
           port: ${{ vars.SSH_PORT }}
           script: |
             cd ${{ vars.SSH_APP_DIR }}
-            mkdir -p storage/framework/{cache/data,sessions,views}
+            mkdir -p storage/framework/cache/data
+            mkdir -p storage/framework/sessions
+            mkdir -p storage/framework/views
             mkdir -p storage/logs
             mkdir -p storage/app/public
             mkdir -p bootstrap/cache
