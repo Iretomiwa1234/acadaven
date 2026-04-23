@@ -14,15 +14,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.4'
-          extensions: mbstring, xml, ctype, json, bcmath, pdo_mysql
-
-      - name: Install Composer dependencies
-        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -35,6 +26,14 @@ jobs:
       - name: Build frontend assets
         run: npm run build
 
+      - name: Prepare deployment bundle
+        run: |
+          mkdir -p deploy
+          cp -r app bootstrap config database public resources/views routes deploy/
+          cp artisan composer.json composer.lock deploy/
+          mkdir -p deploy/resources
+          mv deploy/views deploy/resources/views
+
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -42,20 +41,13 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: ${{ vars.FTP_SERVER_DIR }}
+          local-dir: ./deploy/
           exclude: |
             **/.git*
             **/.git*/**
-            .env
-            .env.example
-            node_modules/**
-            tests/**
-            storage/logs/**
-            storage/framework/cache/**
-            storage/framework/sessions/**
-            storage/framework/views/**
             database/database.sqlite
 
-      - name: Run migrations & optimize
+      - name: Run post-deploy commands
         uses: appleboy/ssh-action@v1
         with:
           host: ${{ vars.SSH_HOST }}
@@ -64,6 +56,7 @@ jobs:
           passphrase: ${{ secrets.SSH_PASSPHRASE }}
           port: ${{ vars.SSH_PORT }}
           script: |
+            set -e
             cd ${{ vars.SSH_APP_DIR }}
             mkdir -p storage/framework/cache/data
             mkdir -p storage/framework/sessions
@@ -72,9 +65,11 @@ jobs:
             mkdir -p storage/app/public
             mkdir -p bootstrap/cache
             chmod -R 775 storage bootstrap/cache
+            rm -rf vendor
+            /opt/alt/php84/usr/bin/php /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-scripts
+            /opt/alt/php84/usr/bin/php artisan package:discover --ansi
             /opt/alt/php84/usr/bin/php artisan storage:link --force
             /opt/alt/php84/usr/bin/php artisan migrate --force
             /opt/alt/php84/usr/bin/php artisan config:cache
             /opt/alt/php84/usr/bin/php artisan route:cache
             /opt/alt/php84/usr/bin/php artisan view:cache
-
