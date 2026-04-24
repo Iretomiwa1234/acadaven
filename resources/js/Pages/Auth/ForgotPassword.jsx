@@ -2,10 +2,10 @@ import { useState } from "react";
 import { router } from "@inertiajs/react";
 import { ArrowRight } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/Components/ui/button";
+import { Input } from "@/Components/ui/input";
+import { Label } from "@/Components/ui/label";
+import { Card, CardContent } from "@/Components/ui/card";
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState("");

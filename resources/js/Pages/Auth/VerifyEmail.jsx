@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { router } from "@inertiajs/react";
 
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/Components/ui/button";
+import { Card, CardContent } from "@/Components/ui/card";
 import {
     InputOTP,
     InputOTPGroup,
     InputOTPSlot
-} from "@/components/ui/input-otp";
+} from "@/Components/ui/input-otp";
 
 const VerifyEmail = () => {
     const [otp, setOtp] = useState("");
