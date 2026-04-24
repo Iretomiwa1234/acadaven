@@ -1,49 +1,65 @@
 <?php
 
-use App\Http\Controllers\Auth\ConfirmPasswordController;
-use App\Http\Controllers\Auth\EmailVerificationController;
-use App\Http\Controllers\Auth\ForgotPasswordController;
-use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\ProfileController;
+use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
+/*
+|--------------------------------------------------------------------------
+| Public Routes (NO AUTH REQUIRED)
+|--------------------------------------------------------------------------
+*/
+
+// Landing page
 Route::get('/', function () {
-    return Inertia::render('Home');
+    return Inertia::render('Welcome', [
+        'canLogin' => Route::has('login'),
+        'canRegister' => Route::has('register'),
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
 });
 
-// Guest routes
-Route::middleware('guest')->group(function () {
-    Route::get('/register', [RegisterController::class, 'create']);
-    Route::post('/register', [RegisterController::class, 'store']);
+/*
+|--------------------------------------------------------------------------
+| Custom Auth Flow (YOUR APP PAGES)
+| IMPORTANT: Avoid Breeze route conflicts like /verify-email
+|--------------------------------------------------------------------------
+*/
 
-    Route::get('/login', [LoginController::class, 'create'])->name('login');
-    Route::post('/login', [LoginController::class, 'store']);
-
-    Route::get('/forgot-password', [ForgotPasswordController::class, 'create'])->name('password.request');
-    Route::post('/forgot-password', [ForgotPasswordController::class, 'store'])->name('password.email');
-
-    Route::get('/reset-password/{token}', [ResetPasswordController::class, 'create'])->name('password.reset');
-    Route::post('/reset-password', [ResetPasswordController::class, 'store'])->name('password.store');
+Route::get('/forgot-password', function () {
+    return Inertia::render('Auth/ForgotPassword');
 });
 
-// Authenticated routes
+Route::get('/auth/verify-email', function () {
+    return Inertia::render('Auth/VerifyEmail');
+});
+
+Route::get('/reset-password', function () {
+    return Inertia::render('Auth/ResetPassword');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Dashboard (Protected)
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/dashboard', function () {
+    return Inertia::render('Dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+/*
+|--------------------------------------------------------------------------
+| Authenticated User Routes
+|--------------------------------------------------------------------------
+*/
+
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', function () {
-        return Inertia::render('Dashboard');
-    })->name('dashboard');
-
-    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
-
-    // Email verification
-    Route::get('/email/verify', [EmailVerificationController::class, 'notice'])->name('verification.notice');
-    Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
-        ->middleware('signed')->name('verification.verify');
-    Route::post('/email/verification-notification', [EmailVerificationController::class, 'send'])
-        ->middleware('throttle:6,1')->name('verification.send');
-
-    // Confirm password
-    Route::get('/confirm-password', [ConfirmPasswordController::class, 'show'])->name('password.confirm');
-    Route::post('/confirm-password', [ConfirmPasswordController::class, 'store']);
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+require __DIR__.'/auth.php';

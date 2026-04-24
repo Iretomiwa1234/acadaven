@@ -1,44 +1,49 @@
-import Layout from '../../Layouts/Layout';
-import { useForm } from '@inertiajs/react';
-import { usePage } from '@inertiajs/react';
+import { useState } from "react";
+import { router } from "@inertiajs/react";
+import { ArrowRight } from "lucide-react";
 
-export default function ForgotPassword() {
-    const { flash } = usePage().props;
-    const { data, setData, post, processing, errors } = useForm({ email: '' });
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent } from "@/components/ui/card";
 
-    function submit(e) {
-        e.preventDefault();
-        post('/forgot-password');
-    }
+const ForgotPassword = () => {
+  const [email, setEmail] = useState("");
 
-    return (
-        <Layout>
-            <div className="max-w-md mx-auto bg-white shadow rounded-lg p-6">
-                <h1 className="text-2xl font-bold mb-4">Forgot Password</h1>
-                <p className="text-sm text-gray-600 mb-6">
-                    Enter your email and we'll send you a password reset link.
-                </p>
-                {flash.status && <div className="mb-4 text-sm text-green-600">{flash.status}</div>}
-                <form onSubmit={submit} className="space-y-4">
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">Email</label>
-                        <input
-                            type="email"
-                            value={data.email}
-                            onChange={(e) => setData('email', e.target.value)}
-                            className="mt-1 block w-full rounded border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 px-3 py-2 border"
-                        />
-                        {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
-                    </div>
-                    <button
-                        type="submit"
-                        disabled={processing}
-                        className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 disabled:opacity-50"
-                    >
-                        Send Reset Link
-                    </button>
-                </form>
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    router.visit("/auth/verify-email");
+  };
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background p-4">
+      <Card className="w-full max-w-md">
+        <CardContent className="px-8 py-10 space-y-6">
+
+          <h1 className="text-2xl font-bold text-center">
+            Forgot Password?
+          </h1>
+
+          <form className="space-y-4" onSubmit={handleSubmit}>
+            <div className="space-y-2">
+              <Label>Email Address</Label>
+              <Input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="name@email.com"
+              />
             </div>
-        </Layout>
-    );
-}
+
+            <Button type="submit" className="w-full gap-2">
+              Get Reset Code <ArrowRight size={18} />
+            </Button>
+          </form>
+
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+export default ForgotPassword;
