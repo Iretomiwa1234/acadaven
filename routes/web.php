@@ -21,24 +21,6 @@ Route::get('/', function () {
     ]);
 });
 
-/*
-|--------------------------------------------------------------------------
-| Custom Auth Flow (YOUR APP PAGES)
-| IMPORTANT: Avoid Breeze route conflicts like /verify-email
-|--------------------------------------------------------------------------
-*/
-
-Route::get('/forgot-password', function () {
-    return Inertia::render('Auth/ForgotPassword');
-});
-
-Route::get('/auth/verify-email', function () {
-    return Inertia::render('Auth/VerifyEmail');
-});
-
-Route::get('/reset-password', function () {
-    return Inertia::render('Auth/ResetPassword');
-});
 
 /*
 |--------------------------------------------------------------------------

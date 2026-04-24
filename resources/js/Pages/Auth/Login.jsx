@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { Link } from "@inertiajs/react";
+import { Head, Link, useForm } from "@inertiajs/react";
 
 import { Button } from "@/Components/ui/button";
 import { Input } from "@/Components/ui/input";
@@ -9,14 +9,20 @@ import { Card, CardContent } from "@/Components/ui/card";
 
 import acadavenLogo from "../../../assets/acadaven-logo.png";
 
-const Login = () => {
+const Login = ({ canResetPassword, status }) => {
   const [showPassword, setShowPassword] = useState(false);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+
+  const { data, setData, post, processing, errors, reset } = useForm({
+    email: "",
+    password: "",
+    remember: false,
+  });
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Inertia login logic later
+    post(route("login"), {
+      onFinish: () => reset("password"),
+    });
   };
 
   const GoogleIcon = () => (
@@ -36,6 +42,7 @@ const Login = () => {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
+      <Head title="Login" />
       <Card className="w-full max-w-md shadow-lg border-0">
         <CardContent className="px-8 py-8 space-y-6">
 
@@ -54,6 +61,13 @@ const Login = () => {
             </p>
           </div>
 
+          {/* Status message (e.g. password reset success) */}
+          {status && (
+            <div className="text-sm font-medium text-green-600 text-center">
+              {status}
+            </div>
+          )}
+
           {/* Form */}
           <form className="space-y-4" onSubmit={handleSubmit}>
 
@@ -64,9 +78,12 @@ const Login = () => {
                 id="email"
                 type="email"
                 placeholder="name@email.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                value={data.email}
+                onChange={(e) => setData("email", e.target.value)}
               />
+              {errors.email && (
+                <p className="text-sm text-destructive">{errors.email}</p>
+              )}
             </div>
 
             {/* Password */}
@@ -78,8 +95,8 @@ const Login = () => {
                   id="password"
                   type={showPassword ? "text" : "password"}
                   placeholder="Enter Password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  value={data.password}
+                  onChange={(e) => setData("password", e.target.value)}
                 />
 
                 <button
@@ -90,25 +107,30 @@ const Login = () => {
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
+              {errors.password && (
+                <p className="text-sm text-destructive">{errors.password}</p>
+              )}
             </div>
 
             {/* Forgot Password */}
-            <div className="flex justify-end">
-              <Link href="/forgot-password" className="text-sm text-primary hover:underline">
-                Forgot Password?
-              </Link>
-            </div>
+            {canResetPassword && (
+              <div className="flex justify-end">
+                <Link href={route("password.request")} className="text-sm text-primary hover:underline">
+                  Forgot Password?
+                </Link>
+              </div>
+            )}
 
             {/* Submit */}
-            <Button type="submit" className="w-full text-base py-5">
-              Sign In
+            <Button type="submit" className="w-full text-base py-5" disabled={processing}>
+              {processing ? "Signing In..." : "Sign In"}
             </Button>
           </form>
 
           {/* Sign up */}
           <p className="text-center text-sm text-muted-foreground">
-            Don’t have an account?{" "}
-            <Link href="/register" className="text-primary font-medium hover:underline">
+            Don't have an account?{" "}
+            <Link href={route("register")} className="text-primary font-medium hover:underline">
               Sign Up
             </Link>
           </p>
@@ -127,18 +149,24 @@ const Login = () => {
               type="button"
               variant="outline"
               className="w-full flex items-center justify-center gap-3 py-5"
+              asChild
             >
-              <GoogleIcon />
-              Continue with Google
+              <a href={route("social.redirect", "google")}>
+                <GoogleIcon />
+                Continue with Google
+              </a>
             </Button>
 
             <Button
               type="button"
               variant="outline"
               className="w-full flex items-center justify-center gap-3 py-5 text-blue-600"
+              asChild
             >
-              <FacebookIcon />
-              Continue with Facebook
+              <a href={route("social.redirect", "facebook")}>
+                <FacebookIcon />
+                Continue with Facebook
+              </a>
             </Button>
 
           </div>
