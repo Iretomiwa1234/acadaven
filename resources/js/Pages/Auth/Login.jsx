@@ -1,70 +1,160 @@
-import Layout from '../../Layouts/Layout';
-import { useForm, Link } from '@inertiajs/react';
+import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import { Link } from "@inertiajs/react";
 
-export default function Login({ status }) {
-    const { data, setData, post, processing, errors } = useForm({
-        email: '',
-        password: '',
-        remember: false,
-    });
+import { Button } from "@/Components/ui/button";
+import { Input } from "@/Components/ui/input";
+import { Label } from "@/Components/ui/label";
+import { Card, CardContent } from "@/Components/ui/card";
 
-    function submit(e) {
-        e.preventDefault();
-        post('/login');
-    }
+import acadavenLogo from "../../../assets/acadaven-logo.png";
 
-    return (
-        <Layout>
-            <div className="max-w-md mx-auto bg-white shadow rounded-lg p-6">
-                <h1 className="text-2xl font-bold mb-6">Login</h1>
-                {status && <div className="mb-4 text-sm text-green-600">{status}</div>}
-                <form onSubmit={submit} className="space-y-4">
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">Email</label>
-                        <input
-                            type="email"
-                            value={data.email}
-                            onChange={(e) => setData('email', e.target.value)}
-                            className="mt-1 block w-full rounded border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 px-3 py-2 border"
-                        />
-                        {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
-                    </div>
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">Password</label>
-                        <input
-                            type="password"
-                            value={data.password}
-                            onChange={(e) => setData('password', e.target.value)}
-                            className="mt-1 block w-full rounded border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 px-3 py-2 border"
-                        />
-                        {errors.password && <p className="text-red-500 text-sm mt-1">{errors.password}</p>}
-                    </div>
-                    <div className="flex items-center justify-between">
-                        <label className="flex items-center gap-2">
-                            <input
-                                type="checkbox"
-                                checked={data.remember}
-                                onChange={(e) => setData('remember', e.target.checked)}
-                            />
-                            <span className="text-sm text-gray-600">Remember me</span>
-                        </label>
-                        <Link href="/forgot-password" className="text-sm text-blue-600 hover:underline">
-                            Forgot password?
-                        </Link>
-                    </div>
-                    <button
-                        type="submit"
-                        disabled={processing}
-                        className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 disabled:opacity-50"
-                    >
-                        Login
-                    </button>
-                    <p className="text-sm text-center text-gray-600">
-                        Don't have an account?{' '}
-                        <Link href="/register" className="text-blue-600 hover:underline">Register</Link>
-                    </p>
-                </form>
+const Login = () => {
+  const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Inertia login logic later
+  };
+
+  const GoogleIcon = () => (
+    <svg width="18" height="18" viewBox="0 0 48 48">
+      <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C33.1 6.1 28.8 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z" />
+      <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 16 18.9 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C33.1 6.1 28.8 4 24 4c-7.3 0-13.5 4.1-17.7 10.7z" />
+      <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.1C29.3 35.8 26.8 36.8 24 36.8c-5.3 0-9.7-3.3-11.3-7.9l-6.5 5C10.3 40.3 16.7 44 24 44z" />
+      <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1.1 3-3.4 5.3-6.2 6.8l6.2 5.1C38.9 36.9 44 31 44 24c0-1.3-.1-2.7-.4-3.5z" />
+    </svg>
+  );
+
+  const FacebookIcon = () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2">
+      <path d="M22 12a10 10 0 1 0-11.5 9.9v-7H8v-3h2.5V9.5c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4H15c-1.2 0-1.6.8-1.6 1.6V12H18l-.5 3h-3.1v7A10 10 0 0 0 22 12z" />
+    </svg>
+  );
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background p-4">
+      <Card className="w-full max-w-md shadow-lg border-0">
+        <CardContent className="px-8 py-8 space-y-6">
+
+          {/* Logo */}
+          <div className="flex flex-col items-center">
+            <img src={acadavenLogo} alt="Acadaven" width={120} height={120} />
+          </div>
+
+          {/* Heading */}
+          <div className="text-center space-y-1">
+            <h1 className="text-2xl font-bold text-card-foreground">
+              Welcome to Acadaven!
+            </h1>
+            <p className="text-muted-foreground text-sm">
+              Sign in to continue learning
+            </p>
+          </div>
+
+          {/* Form */}
+          <form className="space-y-4" onSubmit={handleSubmit}>
+
+            {/* Email */}
+            <div className="space-y-2">
+              <Label htmlFor="email">Email Address</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="name@email.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
             </div>
-        </Layout>
-    );
-}
+
+            {/* Password */}
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+
+              <div className="relative">
+                <Input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Enter Password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+
+                <button
+                  type="button"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
+            </div>
+
+            {/* Forgot Password */}
+            <div className="flex justify-end">
+              <Link href="/forgot-password" className="text-sm text-primary hover:underline">
+                Forgot Password?
+              </Link>
+            </div>
+
+            {/* Submit */}
+            <Button type="submit" className="w-full text-base py-5">
+              Sign In
+            </Button>
+          </form>
+
+          {/* Sign up */}
+          <p className="text-center text-sm text-muted-foreground">
+            Don’t have an account?{" "}
+            <Link href="/register" className="text-primary font-medium hover:underline">
+              Sign Up
+            </Link>
+          </p>
+
+          {/* Divider */}
+          <div className="flex items-center gap-3">
+            <div className="h-px flex-1 bg-border" />
+            <span className="text-xs text-muted-foreground uppercase">or</span>
+            <div className="h-px flex-1 bg-border" />
+          </div>
+
+          {/* Social Login */}
+          <div className="space-y-3">
+
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full flex items-center justify-center gap-3 py-5"
+            >
+              <GoogleIcon />
+              Continue with Google
+            </Button>
+
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full flex items-center justify-center gap-3 py-5 text-blue-600"
+            >
+              <FacebookIcon />
+              Continue with Facebook
+            </Button>
+
+          </div>
+
+          {/* Terms */}
+          <p className="text-center text-xs text-muted-foreground">
+            By signing in, you agree to our{" "}
+            <a href="#" className="text-primary hover:underline">Terms</a>{" "}
+            and{" "}
+            <a href="#" className="text-primary hover:underline">Privacy Policy</a>.
+          </p>
+
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+export default Login;

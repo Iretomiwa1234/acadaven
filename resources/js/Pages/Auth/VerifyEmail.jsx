@@ -1,37 +1,79 @@
-import Layout from '../../Layouts/Layout';
-import { useForm, usePage } from '@inertiajs/react';
+import { useState } from "react";
+import { router } from "@inertiajs/react";
 
-export default function VerifyEmail() {
-    const { flash } = usePage().props;
-    const { post, processing } = useForm({});
+import { Button } from "@/Components/ui/button";
+import { Card, CardContent } from "@/Components/ui/card";
+import {
+    InputOTP,
+    InputOTPGroup,
+    InputOTPSlot
+} from "@/Components/ui/input-otp";
 
-    function submit(e) {
+const VerifyEmail = () => {
+    const [otp, setOtp] = useState("");
+
+    const handleVerify = (e) => {
         e.preventDefault();
-        post('/email/verification-notification');
-    }
+        router.visit("/reset-password");
+    };
 
     return (
-        <Layout>
-            <div className="max-w-md mx-auto bg-white shadow rounded-lg p-6">
-                <h1 className="text-2xl font-bold mb-4">Verify Email</h1>
-                <p className="text-sm text-gray-600 mb-6">
-                    Thanks for signing up! Please verify your email address by clicking the link we sent you.
-                </p>
-                {flash.status === 'verification-link-sent' && (
-                    <div className="mb-4 text-sm text-green-600">
-                        A new verification link has been sent to your email.
+        <div className="flex min-h-screen items-center justify-center bg-[#F5F5F5] p-4">
+            <Card className="w-full max-w-md rounded-2xl bg-white shadow-md">
+                <CardContent className="px-10 py-12 text-center space-y-8">
+
+                    {/* Title + Subtitle */}
+                    <div className="space-y-2">
+                        <h1 className="text-2xl font-semibold text-[#1F1F1F]">
+                            Verify Account
+                        </h1>
+                        <p className="text-sm text-[#6B7280] leading-relaxed">
+                            We have sent an email to your email account <br />
+                            with a verification code!
+                        </p>
                     </div>
-                )}
-                <form onSubmit={submit}>
-                    <button
-                        type="submit"
-                        disabled={processing}
-                        className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 disabled:opacity-50"
-                    >
-                        Resend Verification Email
-                    </button>
-                </form>
-            </div>
-        </Layout>
+
+                    <form onSubmit={handleVerify} className="space-y-6">
+
+                        {/* OTP */}
+                        <div className="flex justify-center">
+                            <InputOTP
+                                maxLength={6}
+                                value={otp}
+                                onChange={setOtp}
+                            >
+                                <InputOTPGroup className="gap-3">
+                                    {[...Array(6)].map((_, i) => (
+                                        <InputOTPSlot
+                                            key={i}
+                                            index={i}
+                                            className="w-12 h-12 font-bold text-xl rounded-md border border-[#E5E7EB]  focus:border-[#22C55E] focus:ring-1 focus:ring-[#22C55E]"
+                                        />
+                                    ))}
+                                </InputOTPGroup>
+                            </InputOTP>
+                        </div>
+
+                        {/* Resend */}
+                        <p className="text-sm text-[#22C55E] cursor-pointer hover:underline">
+                            resend code
+                        </p>
+
+                        {/* Button */}
+                        <Button
+                            type="submit"
+                            className="w-full h-11 bg-[#E5E7EB] text-[#9CA3AF] hover:bg-[#E5E7EB]"
+                            disabled={otp.length < 6}
+                        >
+                            Verify Account
+                        </Button>
+
+                    </form>
+
+                </CardContent>
+            </Card>
+        </div>
     );
-}
+};
+
+export default VerifyEmail;
