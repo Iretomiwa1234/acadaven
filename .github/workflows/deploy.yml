@@ -84,6 +84,9 @@ jobs:
             mkdir -p storage/app/public
             mkdir -p bootstrap/cache
             chmod -R 775 storage bootstrap/cache
+            rm -rf vendor
+            /opt/alt/php84/usr/bin/php /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-scripts
+            /opt/alt/php84/usr/bin/php artisan package:discover --ansi
             /opt/alt/php84/usr/bin/php artisan storage:link --force
             /opt/alt/php84/usr/bin/php artisan migrate --force
             /opt/alt/php84/usr/bin/php artisan config:cache
