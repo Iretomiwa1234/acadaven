@@ -49,7 +49,7 @@ jobs:
       - name: Prepare deployment bundle
         run: |
           mkdir -p deploy/resources
-          cp -r app bootstrap config database public routes vendor deploy/
+          cp -r app bootstrap config database public routes deploy/
           cp -r resources/views deploy/resources/views
           cp artisan composer.json composer.lock deploy/
 
