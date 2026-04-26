@@ -21,8 +21,6 @@ Route::get('/', function () {
     ]);
 });
 
-<<<<<<< Updated upstream
-=======
 /*
 |--------------------------------------------------------------------------
 | Custom Auth Flow (YOUR APP PAGES)
@@ -49,7 +47,6 @@ Route::get('/auth/verify-email', function () {
 Route::get('/reset-password', function () {
     return Inertia::render('Auth/ResetPassword');
 });
->>>>>>> Stashed changes
 
 /*
 |--------------------------------------------------------------------------

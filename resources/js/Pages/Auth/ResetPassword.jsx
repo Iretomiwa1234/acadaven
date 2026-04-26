@@ -1,35 +1,4 @@
 import { useState } from "react";
-<<<<<<< Updated upstream
-import { Eye, EyeOff, ArrowRight } from "lucide-react";
-import { Head, useForm } from "@inertiajs/react";
-import { Button } from "@/Components/ui/button";
-import { Input } from "@/Components/ui/input";
-import { Label } from "@/Components/ui/label";
-import { Card, CardContent } from "@/Components/ui/card";
-
-const ResetPassword = ({ token, email }) => {
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirm, setShowConfirm] = useState(false);
-
-  const { data, setData, post, processing, errors, reset } = useForm({
-    token: token,
-    email: email,
-    password: "",
-    password_confirmation: "",
-  });
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    post(route("password.store"), {
-      onFinish: () => reset("password", "password_confirmation"),
-    });
-  };
-
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <Head title="Reset Password" />
-      <Card className="w-full max-w-md shadow-lg border-0">
-=======
 import { Eye, EyeOff, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -114,7 +83,6 @@ const ResetPassword = () => {
   return (
     <div className="flex min-h-screen items-center justify-center p-4">
       <Card className="w-full max-w-md shadow-lg border-0 rounded-2xl">
->>>>>>> Stashed changes
         <CardContent className="px-8 py-10 space-y-6">
 
           <div className="text-center space-y-2">
@@ -127,30 +95,11 @@ const ResetPassword = () => {
             </p>
           </div>
 
-<<<<<<< Updated upstream
-          <form className="space-y-4" onSubmit={handleSubmit}>
-            {/* Email */}
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                value={data.email}
-                onChange={(e) => setData("email", e.target.value)}
-              />
-              {errors.email && (
-                <p className="text-sm text-destructive">{errors.email}</p>
-              )}
-            </div>
-
-            {/* Password */}
-=======
           <form
             onSubmit={handleSubmit}
             className="space-y-5"
           >
 
->>>>>>> Stashed changes
             <div className="space-y-2">
               <Label htmlFor="password">
                 New Password
@@ -165,17 +114,12 @@ const ResetPassword = () => {
                       : "password"
                   }
                   placeholder="Enter Password"
-<<<<<<< Updated upstream
-                  value={data.password}
-                  onChange={(e) => setData("password", e.target.value)}
-=======
                   value={password}
                   onChange={(e) =>
                     setPassword(
                       e.target.value
                     )
                   }
->>>>>>> Stashed changes
                 />
 
                 <button
@@ -198,34 +142,6 @@ const ResetPassword = () => {
               )}
             </div>
 
-<<<<<<< Updated upstream
-            {/* Confirm Password */}
-            <div className="space-y-2">
-              <Label htmlFor="password_confirmation">Confirm Password</Label>
-              <div className="relative">
-                <Input
-                  id="password_confirmation"
-                  type={showConfirm ? "text" : "password"}
-                  placeholder="Confirm Password"
-                  value={data.password_confirmation}
-                  onChange={(e) => setData("password_confirmation", e.target.value)}
-                />
-                <button
-                  type="button"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                  onClick={() => setShowConfirm(!showConfirm)}
-                >
-                  {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
-              </div>
-              {errors.password_confirmation && (
-                <p className="text-sm text-destructive">{errors.password_confirmation}</p>
-              )}
-            </div>
-
-            <Button type="submit" className="w-full text-base py-5 gap-2" disabled={processing}>
-              {processing ? "Resetting..." : "Reset Password"} <ArrowRight size={18} />
-=======
             <div className="space-y-2">
               <Label htmlFor="confirmPassword">
                 Confirm Password
@@ -291,13 +207,12 @@ const ResetPassword = () => {
                     <ArrowRight size={18} />
                   </>
                 )}
->>>>>>> Stashed changes
             </Button>
 
           </form>
-        </CardContent>
-      </Card>
-    </div>
+        </CardContent >
+      </Card >
+    </div >
   );
 };
 
