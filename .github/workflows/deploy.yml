@@ -5,6 +5,10 @@ on:
     branches:
       - main
 
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     name: Build & Deploy
@@ -18,10 +22,17 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: mbstring, xml, ctype, json, bcmath, pdo_mysql
+          extensions: mbstring, xml, ctype, json, bcmath, pdo_mysql, intl
+
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
 
       - name: Install Composer dependencies
-        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-scripts
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -35,6 +46,13 @@ jobs:
       - name: Build frontend assets
         run: npm run build
 
+      - name: Prepare deployment bundle
+        run: |
+          mkdir -p deploy/resources
+          cp -r app bootstrap config database public routes vendor deploy/
+          cp -r resources/views deploy/resources/views
+          cp artisan composer.json composer.lock deploy/
+
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -42,20 +60,13 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: ${{ vars.FTP_SERVER_DIR }}
+          local-dir: ./deploy/
           exclude: |
             **/.git*
             **/.git*/**
-            .env
-            .env.example
-            node_modules/**
-            tests/**
-            storage/logs/**
-            storage/framework/cache/**
-            storage/framework/sessions/**
-            storage/framework/views/**
             database/database.sqlite
 
-      - name: Run migrations & optimize
+      - name: Run post-deploy commands
         uses: appleboy/ssh-action@v1
         with:
           host: ${{ vars.SSH_HOST }}
@@ -63,11 +74,12 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           passphrase: ${{ secrets.SSH_PASSPHRASE }}
           port: ${{ vars.SSH_PORT }}
+          command_timeout: 5m
           script: |
+            set -e
             cd ${{ vars.SSH_APP_DIR }}
+            mkdir -p storage/framework/{cache,sessions,views}
             mkdir -p storage/framework/cache/data
-            mkdir -p storage/framework/sessions
-            mkdir -p storage/framework/views
             mkdir -p storage/logs
             mkdir -p storage/app/public
             mkdir -p bootstrap/cache
@@ -77,4 +89,3 @@ jobs:
             /opt/alt/php84/usr/bin/php artisan config:cache
             /opt/alt/php84/usr/bin/php artisan route:cache
             /opt/alt/php84/usr/bin/php artisan view:cache
-
