@@ -48,14 +48,13 @@ class WebRoutesTest extends TestCase
         $response->assertInertia(fn ($page) => $page->component('Dashboard'));
     }
 
-    public function test_unverified_user_can_access_dashboard_without_must_verify_email(): void
+    public function test_unverified_user_is_redirected_from_dashboard(): void
     {
         $user = User::factory()->unverified()->create();
 
         $response = $this->actingAs($user)->get('/dashboard');
 
-        // User model does not implement MustVerifyEmail, so unverified users can access dashboard
-        $response->assertStatus(200);
+        $response->assertRedirect('/verify-email');
     }
 
     public function test_authenticated_user_is_redirected_from_login(): void
