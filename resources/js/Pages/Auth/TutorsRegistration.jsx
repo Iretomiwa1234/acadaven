@@ -60,16 +60,14 @@ const ProgressBar = ({ current }) => (
     {[0, 1, 2].map((i) => (
       <div
         key={i}
-        className={`h-2 w-10 rounded-full ${i <= current
-          ? "bg-primary"
-          : "bg-muted"
+        className={`h-2 w-10 rounded-full ${i <= current ? "bg-primary" : "bg-muted"
           }`}
       />
     ))}
   </div>
 );
 
-const TutorRegistration = () => {
+export default function TutorRegistration() {
   const [step, setStep] = useState(0);
 
   const [form, setForm] = useState({
@@ -77,14 +75,15 @@ const TutorRegistration = () => {
     email: "",
     password: "",
     country: "",
-    "Referral Code (optional)": "",
+    referralCode: "",
     bio: "",
     others: "",
     price: "",
   });
 
-  const [selectedSubjects, setSelectedSubjects] =
-    useState(["Mathematics"]);
+  const [selectedSubjects, setSelectedSubjects] = useState([
+    "Mathematics",
+  ]);
 
   const update = (field, value) => {
     setForm((prev) => ({
@@ -102,23 +101,10 @@ const TutorRegistration = () => {
   };
 
   const canContinueStep1 =
-    form.fullName &&
-    form.email &&
-    form.password &&
-    form.country;
+    form.fullName && form.email && form.password && form.country;
 
   const canContinueStep2 =
-    form.bio &&
-    selectedSubjects.length > 0 &&
-    form.price;
-
-  const goBack = () => {
-    if (step > 0) {
-      setStep(step - 1);
-    } else {
-      window.history.back();
-    }
-  };
+    form.bio && selectedSubjects.length > 0 && form.price;
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-muted/50 px-4">
@@ -128,8 +114,9 @@ const TutorRegistration = () => {
           {/* Header */}
           <div className="flex items-center justify-between mb-8">
             <button
-              type="button"
-              onClick={goBack}
+              onClick={() =>
+                step > 0 ? setStep(step - 1) : window.history.back()
+              }
               className="text-muted-foreground hover:text-foreground"
             >
               <ArrowLeft className="h-5 w-5" />
@@ -138,7 +125,7 @@ const TutorRegistration = () => {
             <ProgressBar current={step} />
 
             <span className="text-sm text-muted-foreground">
-              Step {step + 1}/2
+              Step {step + 1}/3
             </span>
           </div>
 
@@ -159,10 +146,7 @@ const TutorRegistration = () => {
                 <Input
                   value={form.fullName}
                   onChange={(e) =>
-                    update(
-                      "fullName",
-                      e.target.value
-                    )
+                    update("fullName", e.target.value)
                   }
                 />
               </div>
@@ -170,13 +154,9 @@ const TutorRegistration = () => {
               <div className="space-y-2">
                 <Label>Email</Label>
                 <Input
-                  type="email"
                   value={form.email}
                   onChange={(e) =>
-                    update(
-                      "email",
-                      e.target.value
-                    )
+                    update("email", e.target.value)
                   }
                 />
               </div>
@@ -187,10 +167,7 @@ const TutorRegistration = () => {
                   type="password"
                   value={form.password}
                   onChange={(e) =>
-                    update(
-                      "password",
-                      e.target.value
-                    )
+                    update("password", e.target.value)
                   }
                 />
               </div>
@@ -210,10 +187,7 @@ const TutorRegistration = () => {
 
                   <SelectContent>
                     {countries.map((c) => (
-                      <SelectItem
-                        key={c}
-                        value={c}
-                      >
+                      <SelectItem key={c} value={c}>
                         {c}
                       </SelectItem>
                     ))}
@@ -224,11 +198,10 @@ const TutorRegistration = () => {
               <div className="space-y-2">
                 <Label>Referral Code (optional)</Label>
                 <Input
-                  value={form["Referral Code (optional)"]}
+                  value={form.referralCode}
                   onChange={(e) =>
-                    update("Referral Code (optional)", e.target.value)
+                    update("referralCode", e.target.value)
                   }
-                  placeholder="Enter referral code (optional)"
                 />
               </div>
 
@@ -250,15 +223,11 @@ const TutorRegistration = () => {
 
               <div className="space-y-2">
                 <Label>Bio</Label>
-
                 <Textarea
                   rows={4}
                   value={form.bio}
                   onChange={(e) =>
-                    update(
-                      "bio",
-                      e.target.value
-                    )
+                    update("bio", e.target.value)
                   }
                 />
               </div>
@@ -268,7 +237,6 @@ const TutorRegistration = () => {
 
                 <div className="flex flex-wrap gap-2">
                   {subjectsList.map((subject) => {
-
                     const isSelected =
                       selectedSubjects.includes(subject);
 
@@ -279,12 +247,12 @@ const TutorRegistration = () => {
                         onClick={() =>
                           toggleSubject(subject)
                         }
-                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm ${isSelected
-                          ? "border-primary bg-primary/10 text-primary"
-                          : "border-border bg-muted text-muted-foreground"
+                        className={`px-3 py-1.5 rounded-full border text-sm ${isSelected
+                            ? "border-primary bg-primary/10 text-primary"
+                            : "border-border bg-muted text-muted-foreground"
                           }`}
                       >
-                        <Star className="h-3.5 w-3.5" />
+                        <Star className="h-3 w-3 inline mr-1" />
                         {subject}
                       </button>
                     );
@@ -294,30 +262,21 @@ const TutorRegistration = () => {
 
               <div className="space-y-2">
                 <Label>Other Subjects</Label>
-
                 <Input
-                  placeholder="Other subjects"
                   value={form.others}
                   onChange={(e) =>
-                    update(
-                      "others",
-                      e.target.value
-                    )
+                    update("others", e.target.value)
                   }
                 />
               </div>
 
               <div className="space-y-2">
                 <Label>Price per Session (NGN)</Label>
-
                 <Input
                   type="number"
                   value={form.price}
                   onChange={(e) =>
-                    update(
-                      "price",
-                      e.target.value
-                    )
+                    update("price", e.target.value)
                   }
                 />
               </div>
@@ -339,7 +298,7 @@ const TutorRegistration = () => {
             <div className="flex flex-col items-center text-center">
 
               <p className="text-sm text-muted-foreground mb-2 self-start">
-                You're all set, here!
+                You're all set!
               </p>
 
               <p className="text-sm text-muted-foreground mb-8 self-start">
@@ -348,15 +307,13 @@ const TutorRegistration = () => {
 
               <img
                 src={successImage}
-                alt="Registration complete"
+                alt="Success"
                 className="w-40 h-40 mb-8"
               />
 
               <Button
                 className="w-full"
-                onClick={() =>
-                  router.visit("/")
-                }
+                onClick={() => router.visit("/")}
               >
                 Get Started
                 <ArrowRight className="h-4 w-4 ml-1" />
@@ -369,6 +326,4 @@ const TutorRegistration = () => {
       </Card>
     </div>
   );
-};
-
-export default TutorRegistration;
+}

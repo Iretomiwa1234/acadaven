@@ -96,3 +96,20 @@ All colors MUST be HSL.
         @apply bg-background text-foreground;
     }
 }
+
+/* Hide scrollbar but keep scrolling */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari */
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    /* IE & Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.no-scrollbar {
+    scroll-behavior: smooth;
+}
