@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent } from "../../Components/ui/card";
 import { GraduationCap, BookOpen } from "lucide-react";
 import { router, Link } from "@inertiajs/react";
 import acadavenLogo from "../../../assets/acadaven-logo.png";

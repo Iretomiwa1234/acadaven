@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Head, Link, useForm } from "@inertiajs/react";
 
-import { Button } from "@/Components/ui/button";
-import { Input } from "@/Components/ui/input";
-import { Label } from "@/Components/ui/label";
-import { Card, CardContent } from "@/Components/ui/card";
+import { Button } from "../../Components/ui/button";
+import { Input } from "../../Components/ui/input";
+import { Label } from "../../Components/ui/label";
+import { Card, CardContent } from "../../Components/ui/card";
 
 import acadavenLogo from "../../../assets/acadaven-logo.png";
 
