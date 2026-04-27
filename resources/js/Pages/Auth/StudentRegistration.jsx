@@ -80,7 +80,7 @@ export default function StudentRegistration() {
         email: "",
         password: "",
         country: "",
-        "Referral Code (optional)": "",
+        referralCode: "",
         educationLevel: "",
         learningGoal: "",
         timezone: "",
@@ -108,6 +108,7 @@ export default function StudentRegistration() {
         <div className="min-h-screen flex items-center justify-center bg-muted/50 px-4">
             <Card className="w-full max-w-lg">
                 <CardContent className="p-8">
+
                     {/* Header */}
                     <div className="flex items-center justify-between mb-8">
                         <button
@@ -122,7 +123,7 @@ export default function StudentRegistration() {
                         <ProgressBar current={step} />
 
                         <span className="text-sm text-muted-foreground">
-                            Step {step + 1}/2
+                            Step {step + 1}/3
                         </span>
                     </div>
 
@@ -174,7 +175,6 @@ export default function StudentRegistration() {
 
                             <div>
                                 <Label>Country</Label>
-
                                 <Select
                                     value={form.country}
                                     onValueChange={(value) =>
@@ -184,27 +184,24 @@ export default function StudentRegistration() {
                                     <SelectTrigger>
                                         <SelectValue placeholder="Select Country" />
                                     </SelectTrigger>
-
                                     <SelectContent>
                                         {countries.map((country) => (
-                                            <SelectItem
-                                                key={country}
-                                                value={country}
-                                            >
+                                            <SelectItem key={country} value={country}>
                                                 {country}
                                             </SelectItem>
                                         ))}
                                     </SelectContent>
                                 </Select>
                             </div>
-                            <div className="space-y-2">
+
+                            <div>
                                 <Label>Referral Code (optional)</Label>
                                 <Input
-                                    value={form["Referral Code (optional)"]}
+                                    value={form.referralCode}
                                     onChange={(e) =>
-                                        update("Referral Code (optional)", e.target.value)
+                                        updateField("referralCode", e.target.value)
                                     }
-                                    placeholder="Enter referral code (optional)"
+                                    placeholder="Enter referral code"
                                 />
                             </div>
 
@@ -222,9 +219,9 @@ export default function StudentRegistration() {
                     {/* STEP 2 */}
                     {step === 1 && (
                         <div className="space-y-5">
+
                             <div>
                                 <Label>Education Level</Label>
-
                                 <Select
                                     value={form.educationLevel}
                                     onValueChange={(value) =>
@@ -234,13 +231,9 @@ export default function StudentRegistration() {
                                     <SelectTrigger>
                                         <SelectValue placeholder="Select Level" />
                                     </SelectTrigger>
-
                                     <SelectContent>
                                         {educationLevels.map((level) => (
-                                            <SelectItem
-                                                key={level}
-                                                value={level}
-                                            >
+                                            <SelectItem key={level} value={level}>
                                                 {level}
                                             </SelectItem>
                                         ))}
@@ -250,7 +243,6 @@ export default function StudentRegistration() {
 
                             <div>
                                 <Label>Learning Goal</Label>
-
                                 <Select
                                     value={form.learningGoal}
                                     onValueChange={(value) =>
@@ -260,13 +252,9 @@ export default function StudentRegistration() {
                                     <SelectTrigger>
                                         <SelectValue placeholder="Select Goal" />
                                     </SelectTrigger>
-
                                     <SelectContent>
                                         {learningGoals.map((goal) => (
-                                            <SelectItem
-                                                key={goal}
-                                                value={goal}
-                                            >
+                                            <SelectItem key={goal} value={goal}>
                                                 {goal}
                                             </SelectItem>
                                         ))}
@@ -276,7 +264,6 @@ export default function StudentRegistration() {
 
                             <div>
                                 <Label>Timezone</Label>
-
                                 <Select
                                     value={form.timezone}
                                     onValueChange={(value) =>
@@ -286,13 +273,9 @@ export default function StudentRegistration() {
                                     <SelectTrigger>
                                         <SelectValue placeholder="Select Timezone" />
                                     </SelectTrigger>
-
                                     <SelectContent>
                                         {timezones.map((zone) => (
-                                            <SelectItem
-                                                key={zone}
-                                                value={zone}
-                                            >
+                                            <SelectItem key={zone} value={zone}>
                                                 {zone}
                                             </SelectItem>
                                         ))}
@@ -303,7 +286,7 @@ export default function StudentRegistration() {
                             <Button
                                 className="w-full"
                                 disabled={!canContinueStep2}
-                                onClick={() => setStep(3)}
+                                onClick={() => setStep(2)}
                             >
                                 Continue
                                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -314,6 +297,7 @@ export default function StudentRegistration() {
                     {/* STEP 3 */}
                     {step === 2 && (
                         <div className="flex flex-col items-center text-center">
+
                             <p className="text-sm text-muted-foreground mb-2 self-start">
                                 You're all set!
                             </p>
@@ -335,8 +319,10 @@ export default function StudentRegistration() {
                                 Get Started
                                 <ArrowRight className="ml-2 h-4 w-4" />
                             </Button>
+
                         </div>
                     )}
+
                 </CardContent>
             </Card>
         </div>
