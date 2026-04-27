@@ -1,10 +1,10 @@
 import { Head, useForm } from "@inertiajs/react";
 import { ArrowRight } from "lucide-react";
 
-import { Button } from "../../Components/ui/button";
-import { Input } from "../../Components/ui/input";
-import { Label } from "../../Components/ui/label";
-import { Card, CardContent } from "../../Components/ui/card";
+import { Button } from "@/Components/ui/button";
+import { Input } from "@/Components/ui/input";
+import { Label } from "@/Components/ui/label";
+import { Card, CardContent } from "@/Components/ui/card";
 
 const ForgotPassword = ({ status }) => {
   const { data, setData, post, processing, errors } = useForm({
