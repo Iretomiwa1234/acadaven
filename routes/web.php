@@ -70,4 +70,16 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::get('/loader', function () {
+    return Inertia::render('Loader');
+});
+
+Route::get('/tutor/settings', function () {
+    return Inertia::render('Tutor/Settings');
+});
+
+Route::get('/student/settings', function () {
+    return Inertia::render('Student/Settings');
+});
+
 require __DIR__.'/auth.php';

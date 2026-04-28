@@ -314,9 +314,9 @@ export default function StudentRegistration() {
 
                             <Button
                                 className="w-full"
-                                onClick={() => router.visit("/")}
+                                onClick={() => router.visit(`/loader?signup=1&name=${encodeURIComponent(form.fullName)}`)}
                             >
-                                Get Started
+                                My Dashboard
                                 <ArrowRight className="ml-2 h-4 w-4" />
                             </Button>
 
