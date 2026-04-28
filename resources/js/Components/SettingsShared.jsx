@@ -1,4 +1,5 @@
-import { Pencil } from "lucide-react";
+import { useState } from "react";
+import { Pencil, AlertTriangle } from "lucide-react";
 
 import { Card } from "@/Components/ui/card";
 import { Input } from "@/Components/ui/input";
@@ -6,6 +7,14 @@ import { Label } from "@/Components/ui/label";
 import { Textarea } from "@/Components/ui/textarea";
 import { Switch } from "@/Components/ui/switch";
 import { Button } from "@/Components/ui/button";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from "@/Components/ui/dialog";
 
 export const SettingsHeader = () => (
     <div className="mb-6">
@@ -193,18 +202,59 @@ export const NotificationsCard = () => (
     </Card>
 );
 
-export const DangerZone = () => (
-    <Card className="p-6">
-        <h2 className="text-xl font-semibold">
-            Danger Zone
-        </h2>
+export const DangerZone = () => {
+    const [isOpen, setIsOpen] = useState(false);
 
-        <p className="text-sm text-muted-foreground mb-4">
-            Caution: This deletion is permanent and cannot be undone.
-        </p>
+    return (
+        <Card className="p-6">
+            <h2 className="text-xl font-semibold">
+                Danger Zone
+            </h2>
 
-        <Button variant="destructive">
-            Delete account
-        </Button>
-    </Card>
-);
+            <p className="text-sm text-muted-foreground mb-4">
+                Caution: This deletion is permanent and cannot be undone.
+            </p>
+
+            <Button
+                variant="destructive"
+                onClick={() => setIsOpen(true)}
+            >
+                Delete account
+            </Button>
+
+            <Dialog open={isOpen} onOpenChange={setIsOpen}>
+                <DialogContent className="max-w-md">
+                    <DialogHeader>
+                        <div className="flex items-center gap-2 text-destructive mb-2">
+                            <AlertTriangle className="h-5 w-5" />
+                            <DialogTitle>Delete Account?</DialogTitle>
+                        </div>
+                        <DialogDescription>
+                            Are you absolutely sure? This action will permanently
+                            delete your account, all your sessions, and data. This
+                            cannot be undone.
+                        </DialogDescription>
+                    </DialogHeader>
+
+                    <DialogFooter className="gap-2 sm:gap-0">
+                        <Button
+                            variant="outline"
+                            onClick={() => setIsOpen(false)}
+                        >
+                            Cancel
+                        </Button>
+                        <Button
+                            variant="destructive"
+                            onClick={() => {
+                                // Logic for deletion would go here
+                                setIsOpen(false);
+                            }}
+                        >
+                            Yes, delete my account
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+        </Card>
+    );
+};
