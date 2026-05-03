@@ -248,8 +248,8 @@ export default function TutorRegistration() {
                           toggleSubject(subject)
                         }
                         className={`px-3 py-1.5 rounded-full border text-sm ${isSelected
-                            ? "border-primary bg-primary/10 text-primary"
-                            : "border-border bg-muted text-muted-foreground"
+                          ? "border-primary bg-primary/10 text-primary"
+                          : "border-border bg-muted text-muted-foreground"
                           }`}
                       >
                         <Star className="h-3 w-3 inline mr-1" />
@@ -313,9 +313,9 @@ export default function TutorRegistration() {
 
               <Button
                 className="w-full"
-                onClick={() => router.visit("/")}
+                onClick={() => router.visit(`/loader?next=/tutor/settings&signup=1&name=${encodeURIComponent(form.fullName)}`)}
               >
-                Get Started
+                My Dashboard
                 <ArrowRight className="h-4 w-4 ml-1" />
               </Button>
 
