@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { router } from "@inertiajs/react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { router, useForm } from "@inertiajs/react";
+import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 
 import { Card, CardContent } from "@/Components/ui/card";
 import { Button } from "@/Components/ui/button";
@@ -58,6 +58,7 @@ const timezones = [
     "UTC+01:00",
     "UTC+02:00",
     "UTC+03:00",
+    "UTC+01:00",
 ];
 
 const ProgressBar = ({ current }) => (
@@ -75,7 +76,7 @@ const ProgressBar = ({ current }) => (
 export default function StudentRegistration() {
     const [step, setStep] = useState(0);
 
-    const [form, setForm] = useState({
+    const { data, setData, post, processing, errors } = useForm({
         fullName: "",
         email: "",
         password: "",
@@ -87,22 +88,25 @@ export default function StudentRegistration() {
     });
 
     const updateField = (field, value) => {
-        setForm((prev) => ({
-            ...prev,
-            [field]: value,
-        }));
+        setData(field, value);
+    };
+
+    const submit = () => {
+        post('/student-register', {
+            onSuccess: () => setStep(2),
+        });
     };
 
     const canContinueStep1 =
-        form.fullName &&
-        form.email &&
-        form.password &&
-        form.country;
+        data.fullName &&
+        data.email &&
+        data.password &&
+        data.country;
 
     const canContinueStep2 =
-        form.educationLevel &&
-        form.learningGoal &&
-        form.timezone;
+        data.educationLevel &&
+        data.learningGoal &&
+        data.timezone;
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-muted/50 px-4">
@@ -141,42 +145,45 @@ export default function StudentRegistration() {
                             <div>
                                 <Label>Full Name</Label>
                                 <Input
-                                    value={form.fullName}
+                                    value={data.fullName}
                                     onChange={(e) =>
                                         updateField("fullName", e.target.value)
                                     }
                                     placeholder="Your name"
                                 />
+                                {errors.fullName && <p className="text-xs text-destructive mt-1">{errors.fullName}</p>}
                             </div>
 
                             <div>
                                 <Label>Email</Label>
                                 <Input
                                     type="email"
-                                    value={form.email}
+                                    value={data.email}
                                     onChange={(e) =>
                                         updateField("email", e.target.value)
                                     }
                                     placeholder="you@example.com"
                                 />
+                                {errors.email && <p className="text-xs text-destructive mt-1">{errors.email}</p>}
                             </div>
 
                             <div>
                                 <Label>Password</Label>
                                 <Input
                                     type="password"
-                                    value={form.password}
+                                    value={data.password}
                                     onChange={(e) =>
                                         updateField("password", e.target.value)
                                     }
                                     placeholder="********"
                                 />
+                                {errors.password && <p className="text-xs text-destructive mt-1">{errors.password}</p>}
                             </div>
 
                             <div>
                                 <Label>Country</Label>
                                 <Select
-                                    value={form.country}
+                                    value={data.country}
                                     onValueChange={(value) =>
                                         updateField("country", value)
                                     }
@@ -192,12 +199,13 @@ export default function StudentRegistration() {
                                         ))}
                                     </SelectContent>
                                 </Select>
+                                {errors.country && <p className="text-xs text-destructive mt-1">{errors.country}</p>}
                             </div>
 
                             <div>
                                 <Label>Referral Code (optional)</Label>
                                 <Input
-                                    value={form.referralCode}
+                                    value={data.referralCode}
                                     onChange={(e) =>
                                         updateField("referralCode", e.target.value)
                                     }
@@ -223,7 +231,7 @@ export default function StudentRegistration() {
                             <div>
                                 <Label>Education Level</Label>
                                 <Select
-                                    value={form.educationLevel}
+                                    value={data.educationLevel}
                                     onValueChange={(value) =>
                                         updateField("educationLevel", value)
                                     }
@@ -239,12 +247,13 @@ export default function StudentRegistration() {
                                         ))}
                                     </SelectContent>
                                 </Select>
+                                {errors.educationLevel && <p className="text-xs text-destructive mt-1">{errors.educationLevel}</p>}
                             </div>
 
                             <div>
                                 <Label>Learning Goal</Label>
                                 <Select
-                                    value={form.learningGoal}
+                                    value={data.learningGoal}
                                     onValueChange={(value) =>
                                         updateField("learningGoal", value)
                                     }
@@ -260,12 +269,13 @@ export default function StudentRegistration() {
                                         ))}
                                     </SelectContent>
                                 </Select>
+                                {errors.learningGoal && <p className="text-xs text-destructive mt-1">{errors.learningGoal}</p>}
                             </div>
 
                             <div>
                                 <Label>Timezone</Label>
                                 <Select
-                                    value={form.timezone}
+                                    value={data.timezone}
                                     onValueChange={(value) =>
                                         updateField("timezone", value)
                                     }
@@ -281,15 +291,25 @@ export default function StudentRegistration() {
                                         ))}
                                     </SelectContent>
                                 </Select>
+                                {errors.timezone && <p className="text-xs text-destructive mt-1">{errors.timezone}</p>}
                             </div>
 
                             <Button
                                 className="w-full"
-                                disabled={!canContinueStep2}
-                                onClick={() => setStep(2)}
+                                disabled={!canContinueStep2 || processing}
+                                onClick={submit}
                             >
-                                Continue
-                                <ArrowRight className="ml-2 h-4 w-4" />
+                                {processing ? (
+                                    <>
+                                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                        Creating Account...
+                                    </>
+                                ) : (
+                                    <>
+                                        Continue
+                                        <ArrowRight className="ml-2 h-4 w-4" />
+                                    </>
+                                )}
                             </Button>
                         </div>
                     )}
@@ -315,6 +335,7 @@ export default function StudentRegistration() {
                             <Button
                                 className="w-full"
                                 onClick={() => router.visit(`/loader?signup=1&name=${encodeURIComponent(form.fullName)}`)}
+                            // onClick={() => router.visit("/student/settings")}
                             >
                                 My Dashboard
                                 <ArrowRight className="ml-2 h-4 w-4" />
