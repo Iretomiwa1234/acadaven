@@ -331,7 +331,7 @@ export default function TutorRegistration() {
 
               <Button
                 className="w-full"
-                onClick={() => router.visit(`/loader?next=/tutor/settings&signup=1&name=${encodeURIComponent(form.fullName)}`)}
+                onClick={() => router.visit(`/loader?next=/tutor/settings&signup=1&name=${encodeURIComponent(data.fullName)}`)}
               >
                 My Dashboard
                 <ArrowRight className="h-4 w-4 ml-1" />

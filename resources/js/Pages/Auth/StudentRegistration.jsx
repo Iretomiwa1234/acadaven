@@ -334,7 +334,7 @@ export default function StudentRegistration() {
 
                             <Button
                                 className="w-full"
-                                onClick={() => router.visit(`/loader?signup=1&name=${encodeURIComponent(form.fullName)}`)}
+                                onClick={() => router.visit(`/loader?signup=1&name=${encodeURIComponent(data.fullName)}`)}
                             // onClick={() => router.visit("/student/settings")}
                             >
                                 My Dashboard
