@@ -45,8 +45,8 @@ export default function Navbar() {
 
           <a
             href="/register"
-            className="text-sm font-semibold text-white px-10 py-2.5 rounded-full"
-            style={{ backgroundColor: '#1c6b3e' }}
+            className="flex items-center gap-2 px-6 py-3.5 text-sm font-normal text-white transition-all hover:opacity-90 active:scale-95 disabled:opacity-70 whitespace-nowrap cursor-pointer rounded-md"
+            style={{ backgroundColor: '#1A744C' }}
           >
             Get Started
           </a>
@@ -106,8 +106,8 @@ export default function Navbar() {
             <a
               href="/register"
               onClick={() => setMobileOpen(false)}
-              className="w-full text-center py-4 rounded-xl font-semibold text-white"
-              style={{ backgroundColor: '#1c6b3e' }}
+              className="flex items-center gap-2 px-6 py-3.5 text-sm font-normal text-white transition-all hover:opacity-90 active:scale-95 disabled:opacity-70 whitespace-nowrap cursor-pointer rounded-md"
+              style={{ backgroundColor: '#1A744C' }}
             >
               Get Started
             </a>

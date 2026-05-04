@@ -7,7 +7,7 @@ use Inertia\Inertia;
 
 /*
 |--------------------------------------------------------------------------
-| Public Routes (NO AUTH REQUIRED)
+| Public Routes
 |--------------------------------------------------------------------------
 */
 
@@ -23,44 +23,110 @@ Route::get('/', function () {
 
 /*
 |--------------------------------------------------------------------------
-| Custom Auth Flow (YOUR APP PAGES)
-| IMPORTANT: Avoid Breeze route conflicts like /verify-email
+| Auth Pages (Inertia)
 |--------------------------------------------------------------------------
 */
 
-Route::get('/forgot-password', function () {
-    return Inertia::render('Auth/ForgotPassword');
-});
+Route::get('/forgot-password', fn () =>
+    Inertia::render('Auth/ForgotPassword')
+);
 
-Route::get('/student-registration', function () {
-    return Inertia::render('Auth/StudentRegistration');
-});
+Route::get('/student-registration', fn () =>
+    Inertia::render('Auth/StudentRegistration')
+);
 
-Route::get('/tutor-registration', function () {
-    return Inertia::render('Auth/TutorsRegistration');
-});
+Route::get('/tutor-registration', fn () =>
+    Inertia::render('Auth/TutorsRegistration')
+);
 
-Route::get('/auth/verify-email', function () {
-    return Inertia::render('Auth/VerifyEmail');
-});
+Route::get('/auth/verify-email', fn () =>
+    Inertia::render('Auth/VerifyEmail')
+);
 
-Route::get('/reset-password', function () {
-    return Inertia::render('Auth/ResetPassword');
+Route::get('/reset-password', fn () =>
+    Inertia::render('Auth/ResetPassword')
+);
+
+/*
+|--------------------------------------------------------------------------
+| Protected Routes
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['auth', 'verified'])->group(function () {
+
+    /*
+    |--------------------------------------
+    | Role-based Dashboard Redirect
+    |--------------------------------------
+    */
+    Route::get('/dashboard', function () {
+        $user = auth()->user();
+
+        if ($user->role === 'student') {
+            return redirect()->route('student.dashboard');
+        }
+
+        if ($user->role === 'tutor') {
+            return redirect()->route('tutor.dashboard');
+        }
+
+        abort(403);
+    })->name('dashboard');
+
+    /*
+    |--------------------------------------
+    | Student Routes
+    |--------------------------------------
+    */
+    Route::prefix('student')->middleware('student')->name('student.')->group(function () {
+
+        Route::get('/dashboard', fn () =>
+            Inertia::render('Student/Dashboard')
+        )->name('dashboard');
+
+        Route::get('/settings', fn () =>
+            Inertia::render('Student/Settings')
+        )->name('settings');
+
+        // placeholders
+        Route::get('/feed', fn () => Inertia::render('Student/Dashboard'))->name('feed');
+        Route::get('/progress', fn () => Inertia::render('Student/Dashboard'))->name('progress');
+        Route::get('/tutors', fn () => Inertia::render('Student/Dashboard'))->name('tutors');
+        Route::get('/sessions', fn () => Inertia::render('Student/Dashboard'))->name('sessions');
+        Route::get('/exam-practice', fn () => Inertia::render('Student/Dashboard'))->name('exam-practice');
+        Route::get('/wallet', fn () => Inertia::render('Student/Dashboard'))->name('wallet');
+        Route::get('/refer', fn () => Inertia::render('Student/Dashboard'))->name('refer');
+    });
+
+    /*
+    |--------------------------------------
+    | Tutor Routes
+    |--------------------------------------
+    */
+    Route::prefix('tutor')->middleware('tutor')->name('tutor.')->group(function () {
+
+        Route::get('/dashboard', fn () =>
+            Inertia::render('Tutor/Dashboard')
+        )->name('dashboard');
+
+        Route::get('/settings', fn () =>
+            Inertia::render('Tutor/Settings')
+        )->name('settings');
+
+        // placeholders
+        Route::get('/feed', fn () => Inertia::render('Tutor/Dashboard'))->name('feed');
+        Route::get('/sessions', fn () => Inertia::render('Tutor/Dashboard'))->name('sessions');
+        Route::get('/students', fn () => Inertia::render('Tutor/Dashboard'))->name('students');
+        Route::get('/earnings', fn () => Inertia::render('Tutor/Dashboard'))->name('earnings');
+        Route::get('/verification', fn () => Inertia::render('Tutor/Dashboard'))->name('verification');
+        Route::get('/refer', fn () => Inertia::render('Tutor/Dashboard'))->name('refer');
+    });
 });
 
 /*
 |--------------------------------------------------------------------------
-| Dashboard (Protected)
-|--------------------------------------------------------------------------
-*/
-
-Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
-/*
-|--------------------------------------------------------------------------
-| Authenticated User Routes
+| Profile Routes
 |--------------------------------------------------------------------------
 */
 
@@ -68,18 +134,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
-
-Route::get('/loader', function () {
-    return Inertia::render('Loader');
-});
-
-Route::get('/tutor/settings', function () {
-    return Inertia::render('Tutor/Settings');
-});
-
-Route::get('/student/settings', function () {
-    return Inertia::render('Student/Settings');
 });
 
 require __DIR__.'/auth.php';

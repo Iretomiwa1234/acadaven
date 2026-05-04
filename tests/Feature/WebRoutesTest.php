@@ -38,19 +38,33 @@ class WebRoutesTest extends TestCase
         $response->assertRedirect('/login');
     }
 
-    public function test_authenticated_user_can_access_dashboard(): void
+    public function test_authenticated_student_is_redirected_to_student_dashboard(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create([
+            'role' => 'student',
+        ]);
 
         $response = $this->actingAs($user)->get('/dashboard');
 
-        $response->assertStatus(200);
-        $response->assertInertia(fn ($page) => $page->component('Dashboard'));
+        $response->assertRedirect(route('student.dashboard'));
+    }
+
+    public function test_authenticated_tutor_is_redirected_to_tutor_dashboard(): void
+    {
+        $user = User::factory()->create([
+            'role' => 'tutor',
+        ]);
+
+        $response = $this->actingAs($user)->get('/dashboard');
+
+        $response->assertRedirect(route('tutor.dashboard'));
     }
 
     public function test_unverified_user_is_redirected_from_dashboard(): void
     {
-        $user = User::factory()->unverified()->create();
+        $user = User::factory()->unverified()->create([
+            'role' => 'student',
+        ]);
 
         $response = $this->actingAs($user)->get('/dashboard');
 
@@ -59,7 +73,9 @@ class WebRoutesTest extends TestCase
 
     public function test_authenticated_user_is_redirected_from_login(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create([
+            'role' => 'student',
+        ]);
 
         $response = $this->actingAs($user)->get('/login');
 
@@ -68,7 +84,9 @@ class WebRoutesTest extends TestCase
 
     public function test_authenticated_user_is_redirected_from_register(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create([
+            'role' => 'student',
+        ]);
 
         $response = $this->actingAs($user)->get('/register');
 

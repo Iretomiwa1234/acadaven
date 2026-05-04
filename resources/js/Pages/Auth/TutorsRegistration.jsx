@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { router } from "@inertiajs/react";
-import { ArrowLeft, ArrowRight, Star } from "lucide-react";
+import { router, useForm } from "@inertiajs/react";
+import { ArrowLeft, ArrowRight, Star, Loader2 } from "lucide-react";
 
 import { Card, CardContent } from "@/Components/ui/card";
 import { Button } from "@/Components/ui/button";
@@ -70,7 +70,7 @@ const ProgressBar = ({ current }) => (
 export default function TutorRegistration() {
   const [step, setStep] = useState(0);
 
-  const [form, setForm] = useState({
+  const { data, setData, post, processing, errors } = useForm({
     fullName: "",
     email: "",
     password: "",
@@ -79,32 +79,32 @@ export default function TutorRegistration() {
     bio: "",
     others: "",
     price: "",
+    subjects: ["Mathematics"],
   });
 
-  const [selectedSubjects, setSelectedSubjects] = useState([
-    "Mathematics",
-  ]);
-
   const update = (field, value) => {
-    setForm((prev) => ({
-      ...prev,
-      [field]: value,
-    }));
+    setData(field, value);
   };
 
   const toggleSubject = (subject) => {
-    setSelectedSubjects((prev) =>
-      prev.includes(subject)
-        ? prev.filter((s) => s !== subject)
-        : [...prev, subject]
-    );
+    const currentSubjects = data.subjects;
+    const newSubjects = currentSubjects.includes(subject)
+      ? currentSubjects.filter((s) => s !== subject)
+      : [...currentSubjects, subject];
+    setData("subjects", newSubjects);
+  };
+
+  const submit = () => {
+    post('/tutor-register', {
+      onSuccess: () => setStep(2),
+    });
   };
 
   const canContinueStep1 =
-    form.fullName && form.email && form.password && form.country;
+    data.fullName && data.email && data.password && data.country;
 
   const canContinueStep2 =
-    form.bio && selectedSubjects.length > 0 && form.price;
+    data.bio && data.subjects.length > 0 && data.price;
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-muted/50 px-4">
@@ -144,39 +144,42 @@ export default function TutorRegistration() {
               <div className="space-y-2">
                 <Label>Full Name</Label>
                 <Input
-                  value={form.fullName}
+                  value={data.fullName}
                   onChange={(e) =>
                     update("fullName", e.target.value)
                   }
                 />
+                {errors.fullName && <p className="text-xs text-destructive mt-1">{errors.fullName}</p>}
               </div>
 
               <div className="space-y-2">
                 <Label>Email</Label>
                 <Input
-                  value={form.email}
+                  value={data.email}
                   onChange={(e) =>
                     update("email", e.target.value)
                   }
                 />
+                {errors.email && <p className="text-xs text-destructive mt-1">{errors.email}</p>}
               </div>
 
               <div className="space-y-2">
                 <Label>Password</Label>
                 <Input
                   type="password"
-                  value={form.password}
+                  value={data.password}
                   onChange={(e) =>
                     update("password", e.target.value)
                   }
                 />
+                {errors.password && <p className="text-xs text-destructive mt-1">{errors.password}</p>}
               </div>
 
               <div className="space-y-2">
                 <Label>Country</Label>
 
                 <Select
-                  value={form.country}
+                  value={data.country}
                   onValueChange={(v) =>
                     update("country", v)
                   }
@@ -193,12 +196,13 @@ export default function TutorRegistration() {
                     ))}
                   </SelectContent>
                 </Select>
+                {errors.country && <p className="text-xs text-destructive mt-1">{errors.country}</p>}
               </div>
 
               <div className="space-y-2">
                 <Label>Referral Code (optional)</Label>
                 <Input
-                  value={form.referralCode}
+                  value={data.referralCode}
                   onChange={(e) =>
                     update("referralCode", e.target.value)
                   }
@@ -225,11 +229,12 @@ export default function TutorRegistration() {
                 <Label>Bio</Label>
                 <Textarea
                   rows={4}
-                  value={form.bio}
+                  value={data.bio}
                   onChange={(e) =>
                     update("bio", e.target.value)
                   }
                 />
+                {errors.bio && <p className="text-xs text-destructive mt-1">{errors.bio}</p>}
               </div>
 
               <div className="space-y-3">
@@ -238,7 +243,7 @@ export default function TutorRegistration() {
                 <div className="flex flex-wrap gap-2">
                   {subjectsList.map((subject) => {
                     const isSelected =
-                      selectedSubjects.includes(subject);
+                      data.subjects.includes(subject);
 
                     return (
                       <button
@@ -250,6 +255,8 @@ export default function TutorRegistration() {
                         className={`px-3 py-1.5 rounded-full border text-sm ${isSelected
                           ? "border-primary bg-primary/10 text-primary"
                           : "border-border bg-muted text-muted-foreground"
+                            ? "border-primary bg-primary/10 text-primary"
+                            : "border-border bg-muted text-muted-foreground"
                           }`}
                       >
                         <Star className="h-3 w-3 inline mr-1" />
@@ -258,12 +265,13 @@ export default function TutorRegistration() {
                     );
                   })}
                 </div>
+                {errors.subjects && <p className="text-xs text-destructive mt-1">{errors.subjects}</p>}
               </div>
 
               <div className="space-y-2">
                 <Label>Other Subjects</Label>
                 <Input
-                  value={form.others}
+                  value={data.others}
                   onChange={(e) =>
                     update("others", e.target.value)
                   }
@@ -274,20 +282,30 @@ export default function TutorRegistration() {
                 <Label>Price per Session (NGN)</Label>
                 <Input
                   type="number"
-                  value={form.price}
+                  value={data.price}
                   onChange={(e) =>
                     update("price", e.target.value)
                   }
                 />
+                {errors.price && <p className="text-xs text-destructive mt-1">{errors.price}</p>}
               </div>
 
               <Button
                 className="w-full"
-                disabled={!canContinueStep2}
-                onClick={() => setStep(2)}
+                disabled={!canContinueStep2 || processing}
+                onClick={submit}
               >
-                Continue
-                <ArrowRight className="h-4 w-4 ml-1" />
+                {processing ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Creating Account...
+                  </>
+                ) : (
+                  <>
+                    Continue
+                    <ArrowRight className="h-4 w-4 ml-1" />
+                  </>
+                )}
               </Button>
 
             </div>
@@ -313,11 +331,12 @@ export default function TutorRegistration() {
 
               <Button
                 className="w-full"
-                onClick={() => router.visit(`/loader?next=/tutor/settings&signup=1&name=${encodeURIComponent(form.fullName)}`)}
+                onClick={() => router.visit(`/loader?next=/tutor/settings&signup=1&name=${encodeURIComponent(data.fullName)}`)}
               >
                 My Dashboard
                 <ArrowRight className="h-4 w-4 ml-1" />
               </Button>
+
 
             </div>
           )}
