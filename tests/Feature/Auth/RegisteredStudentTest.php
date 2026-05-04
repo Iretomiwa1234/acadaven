@@ -1,0 +1,40 @@
+<?php
+
+namespace Tests\Feature\Auth;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class RegisteredStudentTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_student_can_register(): void
+    {
+        $response = $this->post('/student-register', [
+            'fullName' => 'Test Student',
+            'email' => 'student@example.com',
+            'password' => 'password',
+            'country' => 'Nigeria',
+            'educationLevel' => 'High School',
+            'learningGoal' => 'Learn Programming',
+            'timezone' => 'UTC',
+        ]);
+
+        $response->assertStatus(200);
+        $response->assertJson(['message' => 'Registration successful']);
+
+        $this->assertAuthenticated();
+        $user = User::where('email', 'student@example.com')->first();
+        $this->assertEquals('student', $user->role);
+        $this->assertEquals('Nigeria', $user->country);
+    }
+
+    public function test_student_registration_requires_validation(): void
+    {
+        $response = $this->post('/student-register', []);
+
+        $response->assertSessionHasErrors(['fullName', 'email', 'password', 'country', 'educationLevel', 'learningGoal', 'timezone']);
+    }
+}

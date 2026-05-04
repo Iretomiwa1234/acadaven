@@ -79,7 +79,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     | Student Routes
     |--------------------------------------
     */
-    Route::prefix('student')->name('student.')->group(function () {
+    Route::prefix('student')->middleware('student')->name('student.')->group(function () {
 
         Route::get('/dashboard', fn () =>
             Inertia::render('Student/Dashboard')
@@ -104,7 +104,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     | Tutor Routes
     |--------------------------------------
     */
-    Route::prefix('tutor')->name('tutor.')->group(function () {
+    Route::prefix('tutor')->middleware('tutor')->name('tutor.')->group(function () {
 
         Route::get('/dashboard', fn () =>
             Inertia::render('Tutor/Dashboard')
