@@ -34,6 +34,10 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'flash' => [
+                'waitlist' => fn () => $request->session()->get('waitlist'),
+                'ref' => fn () => $request->session()->get('ref'),
+            ],
         ];
     }
 }

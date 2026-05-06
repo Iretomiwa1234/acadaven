@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Models\WaitlistEntry;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -41,6 +42,14 @@ class RegisteredTutorController extends Controller
         ]);
 
         event(new Registered($user));
+
+        // Auto-link waitlist entry if exists
+        $waitlistEntry = WaitlistEntry::where('email', $user->email)
+            ->where('converted', false)
+            ->first();
+        if ($waitlistEntry) {
+            $waitlistEntry->convertToUser($user);
+        }
 
         Auth::login($user);
 

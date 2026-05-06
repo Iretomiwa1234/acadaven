@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\WaitlistController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -13,13 +14,29 @@ use Inertia\Inertia;
 
 // Landing page
 Route::get('/', function () {
+    try {
+        $totalWaitlist = \App\Models\WaitlistEntry::where('converted', false)->count();
+    } catch (\Exception $e) {
+        $totalWaitlist = 0;
+    }
     return Inertia::render('Welcome', [
         'canLogin' => Route::has('login'),
         'canRegister' => Route::has('register'),
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
+        'totalWaitlist' => $totalWaitlist,
     ]);
 });
+
+// Referral landing — redirects to home with ref code in session
+Route::get('/wl/{code}', function (string $code) {
+    return redirect('/')->with('ref', $code);
+})->name('waitlist.referral');
+
+// Waitlist API
+Route::post('/waitlist/join', [WaitlistController::class, 'store'])->name('waitlist.join');
+Route::post('/waitlist/status', [WaitlistController::class, 'status'])->name('waitlist.status');
+Route::get('/waitlist/count', [WaitlistController::class, 'count'])->name('waitlist.count');
 
 Route::get('/home', fn () =>
     Inertia::render('Home')

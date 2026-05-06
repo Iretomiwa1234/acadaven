@@ -1,20 +1,28 @@
-import { useState } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { useForm, usePage } from '@inertiajs/react'
 
-export default function WaitlistHero({ onJoin }) {
-    const [email, setEmail] = useState('')
-    const [loading, setLoading] = useState(false)
+export default function WaitlistHero({ onJoinSuccess }) {
+    const { props } = usePage()
+    const ref = props.flash?.ref || new URLSearchParams(window.location.search).get('ref') || ''
+
+    const { data, setData, post, processing, errors, reset } = useForm({
+        email: '',
+        name: '',
+        ref: ref,
+    })
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        if (!email.trim()) return
-        setLoading(true)
-        // Simulate async
-        setTimeout(() => {
-            setLoading(false)
-            onJoin?.(email)
-            setEmail('')
-        }, 800)
+        post('/waitlist/join', {
+            preserveScroll: true,
+            preserveState: true,
+            onSuccess: (page) => {
+                const waitlist = page.props.flash?.waitlist
+                if (waitlist?.joined || waitlist?.already_joined) {
+                    onJoinSuccess?.(waitlist.entry)
+                }
+                reset('email', 'name')
+            },
+        })
     }
 
     return (
@@ -52,28 +60,38 @@ export default function WaitlistHero({ onJoin }) {
                 {/* Email form */}
                 <form
                     onSubmit={handleSubmit}
-                    className="flex p-5 gap-5 w-full max-w-xl space-between overflow-hidden"
+                    className="flex flex-col sm:flex-row p-5 gap-3 sm:gap-5 w-full max-w-xl"
                 >
+                    <input
+                        type="text"
+                        value={data.name}
+                        onChange={(e) => setData('name', e.target.value)}
+                        placeholder="Your name (optional)"
+                        className="bg-white px-5 py-3.5 text-sm text-gray-800 outline-none placeholder:text-[#D9D9D9] border rounded-md border-[#D9D9D9] sm:w-1/3"
+                    />
                     <input
                         type="email"
                         required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        value={data.email}
+                        onChange={(e) => setData('email', e.target.value)}
                         placeholder="Enter your email address"
                         className="flex-1 bg-white px-5 py-3.5 text-sm text-gray-800 outline-none placeholder:text-[#D9D9D9] border rounded-md border-[#D9D9D9]"
                     />
                     <button
                         type="submit"
-                        disabled={loading}
-                        className="flex items-center gap-2 px-6 py-3.5 text-sm font-normal text-white transition-all hover:opacity-90 active:scale-95 disabled:opacity-70 whitespace-nowrap cursor-pointer rounded-md"
+                        disabled={processing}
+                        className="flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-normal text-white transition-all hover:opacity-90 active:scale-95 disabled:opacity-70 whitespace-nowrap cursor-pointer rounded-md"
                         style={{ backgroundColor: '#1A744C' }}
                     >
-                        {loading ? (
+                        {processing ? (
                             <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
                         ) : null}
                         Join Waitlist
                     </button>
                 </form>
+                {errors.email && (
+                    <p className="text-red-500 text-sm -mt-3">{errors.email}</p>
+                )}
 
             </div>
         </section>
