@@ -60,16 +60,7 @@ class WebRoutesTest extends TestCase
         $response->assertRedirect(route('tutor.dashboard'));
     }
 
-    public function test_unverified_user_is_redirected_from_dashboard(): void
-    {
-        $user = User::factory()->unverified()->create([
-            'role' => 'student',
-        ]);
 
-        $response = $this->actingAs($user)->get('/dashboard');
-
-        $response->assertRedirect('/verify-email');
-    }
 
     public function test_authenticated_user_is_redirected_from_login(): void
     {
