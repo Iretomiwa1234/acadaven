@@ -89,6 +89,19 @@ export default function Welcome({ totalWaitlist }) {
         localStorage.setItem('waitlist_email', entryData.email)
     }
 
+    const triggerToast = (message) => {
+        setToastMessage(message)
+        setShowToast(true)
+    }
+
+    // Success toast timer
+    useEffect(() => {
+        if (showToast) {
+            const timer = setTimeout(() => setShowToast(false), 5000)
+            return () => clearTimeout(timer)
+        }
+    }, [showToast])
+
     return (
         <div className="min-h-screen flex flex-col">
             <Navbar links={links} buttons={buttons} />
@@ -122,7 +135,11 @@ export default function Welcome({ totalWaitlist }) {
                 <WaitlistCTA totalWaitlist={totalWaitlist} />
             </main>
 
-            <Footer footerLinks={footerLinks} lastSection={lastSection} />
+            <Footer 
+                onToast={triggerToast}
+                footerLinks={footerLinks} 
+                lastSection={lastSection} 
+            />
         </div>
     )
 }

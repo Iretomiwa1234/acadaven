@@ -17,7 +17,7 @@ import {
     ClipboardList,
 } from "lucide-react";
 
-import acadavenLogo from "../../assets/logo.png";
+import acadavenLogo from "../../assets/logo.svg";
 
 const studentNav = [
     {

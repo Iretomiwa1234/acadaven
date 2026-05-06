@@ -17,7 +17,11 @@ export default function WaitlistDashboard({ entry }) {
     }
 
     return (
-        <section className="py-10 pb-10 px-5 sm:px-8" style={{ backgroundColor: '#f7f9f7' }}>
+        <section
+            id="referral"
+            className="py-10 pb-10 px-5 sm:px-8"
+            style={{ backgroundColor: '#f7f9f7' }}
+        >
             <div className="max-w-7xl mx-auto">
                 <div className="flex flex-col lg:flex-row items-center gap-10">
 

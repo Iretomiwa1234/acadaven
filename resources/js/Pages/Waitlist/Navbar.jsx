@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
-import logo from '../../../assets/logo.png'
+import logo from '../../../assets/logo.svg'
 
 export default function Navbar({ links, buttons }) {
     const [mobileOpen, setMobileOpen] = useState(false)
