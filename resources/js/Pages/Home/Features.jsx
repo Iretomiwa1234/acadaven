@@ -1,27 +1,24 @@
-import QualityControl from '../../../assets/quality-control.png'
-import PersonalizedFlow from '../../../assets/personalized-flow.png'
-import PremiumContent from '../../../assets/premium-content.png'
-import AcademicConcierge from '../../../assets/academic-concierge.png'
+import { ShieldCheck, Zap, BookOpen, Headphones } from 'lucide-react'
 import ParentAvatar from '../../../assets/parent-story-avatar-image.png'
 
 const features = [
   {
-    icon: QualityControl,
+    icon: ShieldCheck,
     title: 'Quality Control',
     desc: 'Continuous monitoring of session quality and tutor performance.',
   },
   {
-    icon: PersonalizedFlow,
+    icon: Zap,
     title: 'Personalized Flow',
     desc: "Adaptive learning paths of your child's speed.",
   },
   {
-    icon: PremiumContent,
+    icon: BookOpen,
     title: 'Premium Content',
     desc: 'Access to a library of proprietary study guides and mocks.',
   },
   {
-    icon: AcademicConcierge,
+    icon: Headphones,
     title: 'Academic Concierge',
     desc: 'Direct access to coordinators for schedule management.',
   },
@@ -53,13 +50,13 @@ export default function Features() {
           {/* Feature Cards */}
           <div className="lg:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-5">
 
-            {features.map(({ icon, title, desc }) => (
+            {features.map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}
-                className="bg-white rounded-2xl p-6 flex flex-col gap-3 shadow-sm hover:shadow-md transition"
+                className="bg-white rounded-2xl p-6 flex flex-col gap-4 shadow-sm hover:shadow-md transition"
               >
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center shadow-sm">
-                  <img src={icon} alt={title} width={20} />
+                <div className="w-14 h-14 rounded-xl flex items-center justify-center shadow-md bg-[#F0F9F4]">
+                  <Icon size={28} className="text-[#1A744C]" strokeWidth={2.5} />
                 </div>
 
                 <div>
@@ -84,7 +81,7 @@ export default function Features() {
             </span>
 
             <blockquote className="text-2xl font-medium text-[#8E8E93] leading-relaxed">
-              "AceDemy transformed my daughter's relationship with Math. I'm
+              "Acadaven transformed my daughter's relationship with Math. I'm
               really grateful—from failing mock exams to scoring an A1 in WAEC,
               the structured sessions made all the difference."
             </blockquote>

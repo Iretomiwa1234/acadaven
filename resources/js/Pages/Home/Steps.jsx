@@ -1,7 +1,4 @@
-import Search from '../../../assets/search-icon.png'
-import CalendarCheck from '../../../assets/calendar-check-icon.png'
-import Meet from '../../../assets/meet-icon.png'
-import Chart from '../../../assets/chart-icon.png'
+import { Search, CalendarCheck, Video, BarChart3 } from 'lucide-react'
 
 const steps = [
   {
@@ -15,12 +12,12 @@ const steps = [
     desc: 'Select a slot that fits your schedule. No more back-and-forth emails.',
   },
   {
-    icon: Meet,
+    icon: Video,
     title: 'Attend',
     desc: 'Join interactive, live 1-on-1 sessions from any device, anywhere.',
   },
   {
-    icon: Chart,
+    icon: BarChart3,
     title: 'Track',
     desc: 'Monitor progress with detailed session reports and milestone tracking.',
   },
@@ -45,16 +42,17 @@ export default function Steps() {
 
         {/* Cards grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {steps.map(({ icon, title, desc }, i) => (
+          {steps.map(({ icon: Icon, title, desc }, i) => (
             <div
               key={title}
               className="bg-white rounded-2xl py-10 px-6 flex flex-col gap-4 shadow-sm hover:shadow-md transition-shadow"
               style={{ animationDelay: `${i * 0.1}s` }}
             >
               <div
-                className="mb-4"
+                className="mb-6 w-14 h-14 rounded-xl flex items-center justify-center shadow-sm"
+                style={{ backgroundColor: '#F0F9F4' }}
               >
-                <img src={icon} alt="" width={20} />
+                <Icon size={32} className="text-[#1A744C]" strokeWidth={3} />
               </div>
               <div>
                 <h6 className="text-gray-900 text-base mb-4">

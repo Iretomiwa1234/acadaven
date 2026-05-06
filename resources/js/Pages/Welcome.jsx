@@ -5,9 +5,15 @@ import Footer from '../Pages/Home/Footer'
 import WaitlistHero from '../Pages/Waitlist/Hero'
 import WaitlistDashboard from '../Pages/Waitlist/Dashboard'
 import WaitlistCTA from '../Pages/Waitlist/CTA'
+import Steps from '../Pages/Home/Steps'
+import AboutUs from '../Pages/Home/AboutUs'
+import Features from '../Pages/Home/Features'
+import Tutors from '../Pages/Home/Tutors'
 
 const links = [
     { label: 'About Us', href: '#about' },
+    { label: 'Features', href: '#features' },
+    { label: 'Tutors', href: '#tutors' },
     { label: 'Referral', href: '#referral' },
 ]
 
@@ -83,6 +89,19 @@ export default function Welcome({ totalWaitlist }) {
         localStorage.setItem('waitlist_email', entryData.email)
     }
 
+    const triggerToast = (message) => {
+        setToastMessage(message)
+        setShowToast(true)
+    }
+
+    // Success toast timer
+    useEffect(() => {
+        if (showToast) {
+            const timer = setTimeout(() => setShowToast(false), 5000)
+            return () => clearTimeout(timer)
+        }
+    }, [showToast])
+
     return (
         <div className="min-h-screen flex flex-col">
             <Navbar links={links} buttons={buttons} />
@@ -106,10 +125,21 @@ export default function Welcome({ totalWaitlist }) {
             <main className="flex-1">
                 <WaitlistHero onJoinSuccess={handleJoinSuccess} />
                 <WaitlistDashboard entry={entry} />
+
+                {/* Product Teasers */}
+                <Steps />
+                <AboutUs />
+                <Features />
+                <Tutors />
+
                 <WaitlistCTA totalWaitlist={totalWaitlist} />
             </main>
 
-            <Footer footerLinks={footerLinks} lastSection={lastSection} />
+            <Footer 
+                onToast={triggerToast}
+                footerLinks={footerLinks} 
+                lastSection={lastSection} 
+            />
         </div>
     )
 }
