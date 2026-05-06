@@ -17,6 +17,19 @@ class User extends Authenticatable implements MustVerifyEmail
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    protected static function booted(): void
+    {
+        static::created(function (User $user) {
+            $waitlistEntry = WaitlistEntry::where('email', $user->email)
+                ->where('converted', false)
+                ->first();
+
+            if ($waitlistEntry) {
+                $waitlistEntry->convertToUser($user);
+            }
+        });
+    }
+
     /**
      * Get the attributes that should be cast.
      *
@@ -40,7 +53,7 @@ class User extends Authenticatable implements MustVerifyEmail
     public function sendEmailVerificationNotification()
     {
         $otp = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-        
+
         $this->forceFill([
             'otp_code' => $otp,
             'otp_expires_at' => now()->addMinutes(10),

@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Models\WaitlistEntry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
@@ -45,14 +44,6 @@ class SocialAuthController extends Controller
                 'avatar' => $socialUser->getAvatar(),
                 'email_verified_at' => now(),
             ]);
-
-            // Auto-link waitlist entry if exists
-            $waitlistEntry = WaitlistEntry::where('email', $user->email)
-                ->where('converted', false)
-                ->first();
-            if ($waitlistEntry) {
-                $waitlistEntry->convertToUser($user);
-            }
         }
 
         Auth::login($user, remember: true);

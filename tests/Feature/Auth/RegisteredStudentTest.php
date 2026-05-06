@@ -12,6 +12,7 @@ class RegisteredStudentTest extends TestCase
 
     public function test_student_can_register(): void
     {
+        $this->withoutExceptionHandling();
         $response = $this->post('/student-register', [
             'fullName' => 'Test Student',
             'email' => 'student@example.com',

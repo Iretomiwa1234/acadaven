@@ -36,9 +36,11 @@ Route::get('/wl/{code}', function (string $code) {
 })->name('waitlist.referral');
 
 // Waitlist API
-Route::post('/waitlist/join', [WaitlistController::class, 'store'])->name('waitlist.join');
-Route::post('/waitlist/status', [WaitlistController::class, 'status'])->name('waitlist.status');
-Route::get('/waitlist/count', [WaitlistController::class, 'count'])->name('waitlist.count');
+Route::middleware('throttle:6,1')->group(function () {
+    Route::post('/waitlist/join', [WaitlistController::class, 'store'])->name('waitlist.join');
+    Route::post('/waitlist/status', [WaitlistController::class, 'status'])->name('waitlist.status');
+});
+Route::get('/waitlist/count', [WaitlistController::class, 'count'])->name('waitlist.count')->middleware('throttle:30,1');
 
 Route::get('/home', fn () =>
     Inertia::render('Home')
