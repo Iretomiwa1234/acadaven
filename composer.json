@@ -12,6 +12,8 @@
         "laravel/sanctum": "^4.0",
         "laravel/socialite": "^5.26",
         "laravel/tinker": "^3.0",
+        "pusher/pusher-php-server": "^7.2",
+        "taylanunutmaz/agora-token-builder": "^1.1",
         "tightenco/ziggy": "^2.0"
     },
     "require-dev": {
