@@ -83,8 +83,11 @@ class WaitlistController extends Controller
      */
     public function count()
     {
+        $actual = WaitlistEntry::where('converted', false)->count();
+        $padding = (int) config('waitlist.count_padding', 0);
+
         return response()->json([
-            'count' => WaitlistEntry::where('converted', false)->count(),
+            'count' => $actual + $padding,
         ]);
     }
 
@@ -93,17 +96,19 @@ class WaitlistController extends Controller
      */
     private function entryData(WaitlistEntry $entry): array
     {
-        $total = WaitlistEntry::where('converted', false)->count();
+        $actual = WaitlistEntry::where('converted', false)->count();
+        $padding = (int) config('waitlist.count_padding', 0);
+        $total = $actual + $padding;
 
         return [
             'id' => $entry->id,
             'email' => $entry->email,
             'name' => $entry->name,
             'referral_code' => $entry->referral_code,
-            'position' => $entry->position,
+            'position' => $entry->position + $padding,
             'referral_count' => $entry->referral_count,
-            'top_percent' => $entry->top_percent,
-            'progress' => $entry->progress,
+            'top_percent' => $total > 0 ? round((($entry->position + $padding) / $total) * 100, 1) : 100,
+            'progress' => $total > 0 ? max(1, 100 - (int) round((($entry->position + $padding) / $total) * 100)) : 100,
             'total_waitlist' => $total,
             'created_at' => $entry->created_at->toDateTimeString(),
         ];

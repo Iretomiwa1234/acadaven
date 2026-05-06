@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\WaitlistController;
+use App\Models\WaitlistEntry;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -15,7 +16,8 @@ use Inertia\Inertia;
 // Landing page
 Route::get('/', function () {
     try {
-        $totalWaitlist = \App\Models\WaitlistEntry::where('converted', false)->count();
+        $totalWaitlist = WaitlistEntry::where('converted', false)->count()
+            + (int) config('waitlist.count_padding', 0);
     } catch (\Exception $e) {
         $totalWaitlist = 0;
     }
