@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\WaitlistController;
+use App\Http\Controllers\LiveClassController;
 use App\Models\WaitlistEntry;
 use App\Enums\UserRole;
 use Illuminate\Foundation\Application;
@@ -153,7 +154,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/refer', fn () => Inertia::render('Tutor/Dashboard'))->name('refer');
     });
 
-    Route::get('/live-class/{id}', fn () => Inertia::render('LiveClass'))->name('live-class');
+    Route::get('/live-class/{id}', [LiveClassController::class, 'show'])->name('live-class');
+    Route::post('/live-class/{id}/message', [LiveClassController::class, 'sendMessage'])->name('live-class.message');
 });
 
 /*
