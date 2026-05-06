@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Models\WaitlistEntry;
+use App\Enums\UserRole;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -33,7 +33,7 @@ class RegisteredStudentController extends Controller
             'name' => $request->fullName,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role' => 'student',
+            'role' => UserRole::STUDENT,
             'country' => $request->country,
             'referral_code' => $request->referralCode,
             'education_level' => $request->educationLevel,
@@ -42,14 +42,6 @@ class RegisteredStudentController extends Controller
         ]);
 
         event(new Registered($user));
-
-        // Auto-link waitlist entry if exists
-        $waitlistEntry = WaitlistEntry::where('email', $user->email)
-            ->where('converted', false)
-            ->first();
-        if ($waitlistEntry) {
-            $waitlistEntry->convertToUser($user);
-        }
 
         Auth::login($user);
 

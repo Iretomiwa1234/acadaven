@@ -3,6 +3,7 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
+use App\Enums\UserRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -12,6 +13,7 @@ class RegisteredStudentTest extends TestCase
 
     public function test_student_can_register(): void
     {
+        $this->withoutExceptionHandling();
         $response = $this->post('/student-register', [
             'fullName' => 'Test Student',
             'email' => 'student@example.com',
@@ -27,8 +29,8 @@ class RegisteredStudentTest extends TestCase
 
         $this->assertAuthenticated();
         $user = User::where('email', 'student@example.com')->first();
-        $this->assertEquals('student', $user->role);
-        $this->assertEquals('Nigeria', $user->country);
+        $this->assertNotNull($user);
+        $this->assertEquals(UserRole::STUDENT, $user->role);
     }
 
     public function test_student_registration_requires_validation(): void

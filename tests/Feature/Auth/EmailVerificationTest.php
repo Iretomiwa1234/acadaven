@@ -3,9 +3,8 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
-use Illuminate\Auth\Events\Verified;
+use App\Enums\UserRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Event;
 use Tests\TestCase;
 
 class EmailVerificationTest extends TestCase
@@ -26,7 +25,7 @@ class EmailVerificationTest extends TestCase
         $user = User::factory()->unverified()->create([
             'otp_code' => '123456',
             'otp_expires_at' => now()->addMinutes(10),
-            'role' => 'student',
+            'role' => UserRole::STUDENT,
         ]);
 
         $response = $this->actingAs($user)->post('/verify-email', [

@@ -24,11 +24,8 @@ return Application::configure(basePath: dirname(__DIR__))
         |--------------------------------------------------------------------------
         */
 
-        $middleware->web(prepend: [
-            RestrictProductionAccess::class,
-        ]);
-
         $middleware->web(append: [
+            RestrictProductionAccess::class,
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
         ]);

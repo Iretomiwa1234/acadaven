@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\UserRole;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,7 +17,7 @@ class StudentMiddleware
             abort(403);
         }
 
-        if (($user->role ?? null) !== 'student') {
+        if (($user->role ?? null) !== UserRole::STUDENT) {
             abort(403);
         }
 

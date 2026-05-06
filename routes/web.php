@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\WaitlistController;
 use App\Models\WaitlistEntry;
+use App\Enums\UserRole;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -36,9 +37,11 @@ Route::get('/wl/{code}', function (string $code) {
 })->name('waitlist.referral');
 
 // Waitlist API
-Route::post('/waitlist/join', [WaitlistController::class, 'store'])->name('waitlist.join');
-Route::post('/waitlist/status', [WaitlistController::class, 'status'])->name('waitlist.status');
-Route::get('/waitlist/count', [WaitlistController::class, 'count'])->name('waitlist.count');
+Route::middleware('throttle:6,1')->group(function () {
+    Route::post('/waitlist/join', [WaitlistController::class, 'store'])->name('waitlist.join');
+    Route::post('/waitlist/status', [WaitlistController::class, 'status'])->name('waitlist.status');
+});
+Route::get('/waitlist/count', [WaitlistController::class, 'count'])->name('waitlist.count')->middleware('throttle:30,1');
 
 Route::get('/home', fn () =>
     Inertia::render('Home')
@@ -90,11 +93,11 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', function () {
         $user = auth()->user();
 
-        if ($user->role === 'student') {
+        if ($user->role === UserRole::STUDENT) {
             return redirect()->route('student.dashboard');
         }
 
-        if ($user->role === 'tutor') {
+        if ($user->role === UserRole::TUTOR) {
             return redirect()->route('tutor.dashboard');
         }
 
