@@ -32,18 +32,21 @@ export default function Navbar({ links, buttons }) {
 
                 {/* Desktop actions */}
                 <div className="hidden md:flex items-center gap-3">
+                    {buttons.length > 1 && (
+                        <a
+                            href={buttons[0].href}
+                            className="text-sm font-semibold text-gray-700 hover:text-green-700 transition-colors px-3 py-2"
+                        >
+                            {buttons[0].label}
+                        </a>
+                    )}
                     <a
-                        href={buttons[0].href}
-                        className="text-sm font-semibold text-gray-700 hover:text-green-700 transition-colors px-3 py-2"
-                    >
-                        {buttons[0].label}
-                    </a>
-                    <a
-                        href={buttons[1].href}
+                        href={buttons[buttons.length - 1].href}
                         className="flex items-center gap-2 px-6 py-3.5 text-sm font-normal text-white transition-all hover:opacity-90 active:scale-95 disabled:opacity-70 whitespace-nowrap cursor-pointer rounded-md"
                         style={{ backgroundColor: '#1A744C' }}
+                        onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
                     >
-                        {buttons[1].label}
+                        {buttons[buttons.length - 1].label}
                     </a>
                 </div>
 
@@ -71,17 +74,18 @@ export default function Navbar({ links, buttons }) {
                         </a>
                     ))}
                     <div className="flex gap-3 pt-2">
-                        <a href={buttons[0].href} className="text-sm font-semibold text-gray-700 py-2">
-                            {buttons[0].label}
-                        </a>
+                        {buttons.length > 1 && (
+                            <a href={buttons[0].href} className="text-sm font-semibold text-gray-700 py-2">
+                                {buttons[0].label}
+                            </a>
+                        )}
                         <a
-                            href={buttons[1].href}
+                            href={buttons[buttons.length - 1].href}
                             className="flex items-center gap-2 px-6 py-3.5 text-sm font-normal text-white transition-all hover:opacity-90 active:scale-95 disabled:opacity-70 whitespace-nowrap cursor-pointer rounded-md"
                             style={{ backgroundColor: '#1A744C' }}
-                            // className="text-sm font-semibold text-white px-5 py-2.5 rounded-lg"
-                            // style={{ backgroundColor: '#1c6b3e' }}
+                            onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); setMobileOpen(false) }}
                         >
-                            {buttons[1].label}
+                            {buttons[buttons.length - 1].label}
                         </a>
                     </div>
                 </div>

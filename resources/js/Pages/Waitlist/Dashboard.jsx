@@ -2,16 +2,16 @@ import { useState } from 'react'
 import { Copy, Check } from 'lucide-react'
 import MobilePhone from "../../../assets/mobile-phone.png"
 
-const REFERRAL_LINK = 'acadaven.com/wl/ref-492k'
-const POSITION = 3
-const TOP_PERCENT = 10
-const PROGRESS = 15
-
-export default function WaitlistDashboard() {
+export default function WaitlistDashboard({ entry }) {
     const [copied, setCopied] = useState(false)
 
+    if (!entry) return null
+
+    const referralLink = `${window.location.origin}/wl/${entry.referral_code}`
+    const displayLink = `acadaven.com/wl/${entry.referral_code}`
+
     const handleCopy = () => {
-        navigator.clipboard.writeText(`https://${REFERRAL_LINK}`).catch(() => { })
+        navigator.clipboard.writeText(referralLink).catch(() => { })
         setCopied(true)
         setTimeout(() => setCopied(false), 2000)
     }
@@ -32,7 +32,7 @@ export default function WaitlistDashboard() {
                             <div>
                                 <div className="flex items-baseline gap-2 text-[#00261B]">
                                     <span className="text-3xl font-normal leading-none">
-                                        {POSITION}
+                                        #{entry.position}
                                     </span>
                                     <span className="text-2xl font-normal">
                                         your place in line
@@ -40,6 +40,11 @@ export default function WaitlistDashboard() {
                                 </div>
                                 <p className="text-sm text-[#404944] mt-3">
                                     Start moving up the waitlist today by sharing with friends and family.
+                                    {entry.referral_count > 0 && (
+                                        <span className="block mt-1 font-medium" style={{ color: '#1E9060' }}>
+                                            🎉 You've referred {entry.referral_count} {entry.referral_count === 1 ? 'person' : 'people'}!
+                                        </span>
+                                    )}
                                 </p>
                             </div>
 
@@ -51,18 +56,18 @@ export default function WaitlistDashboard() {
                                 >
                                     <div
                                         className="h-full rounded-l-full transition-all duration-700"
-                                        style={{ width: `${PROGRESS}%`, backgroundColor: '#F29525' }}
+                                        style={{ width: `${entry.progress}%`, backgroundColor: '#F29525' }}
                                     />
                                 </div>
                                 <div className="flex justify-between mt-2.5">
                                     <span className="text-xs text-gray-500 font-medium uppercase tracking-wide">
-                                        Position: 1,253
+                                        Position: {entry.position.toLocaleString()} of {entry.total_waitlist.toLocaleString()}
                                     </span>
                                     <span
                                         className="text-xs font-normal uppercase tracking-wide"
                                         style={{ color: '#474742' }}
                                     >
-                                        Top {TOP_PERCENT}% Get Early Access
+                                        Top {entry.top_percent}% Get Early Access
                                     </span>
                                 </div>
                             </div>
@@ -84,7 +89,7 @@ export default function WaitlistDashboard() {
                                 style={{ border: '1px solid #e0e0e0' }}
                             >
                                 <span className="text-sm text-[#8E8E93] truncate">
-                                    {REFERRAL_LINK}
+                                    {displayLink}
                                 </span>
                                 <button
                                     onClick={handleCopy}
@@ -98,6 +103,29 @@ export default function WaitlistDashboard() {
                                     }
                                 </button>
                             </div>
+
+                            {/* Social share buttons */}
+                            <div className="flex gap-3 mt-2">
+                                <a
+                                    href={`https://twitter.com/intent/tweet?text=Join%20me%20on%20Acadaven%20waitlist!&url=${encodeURIComponent(referralLink)}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="px-4 py-2 rounded-md text-sm font-medium text-white transition-all hover:opacity-90"
+                                    style={{ backgroundColor: '#1DA1F2' }}
+                                >
+                                    Share on X
+                                </a>
+                                <a
+                                    href={`https://wa.me/?text=${encodeURIComponent('Join me on the Acadaven waitlist! ' + referralLink)}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="px-4 py-2 rounded-md text-sm font-medium text-white transition-all hover:opacity-90"
+                                    style={{ backgroundColor: '#25D366' }}
+                                >
+                                    WhatsApp
+                                </a>
+                            </div>
+
                         </div>
 
                     </div>
@@ -107,7 +135,6 @@ export default function WaitlistDashboard() {
                         <img
                             src={MobilePhone}
                             alt="Acadaven app onboarding"
-
                             style={{
 
                                 filter: 'drop-shadow(0 16px 32px rgba(0,0,0,0.15))',

@@ -1,4 +1,6 @@
-export default function WaitlistCTA() {
+export default function WaitlistCTA({ totalWaitlist = 0 }) {
+    const displayCount = totalWaitlist > 0 ? totalWaitlist.toLocaleString() + '+' : '1,250+'
+
     return (
         <section className=" pb-20 px-5 sm:px-8 text-center" style={{ backgroundColor: '#f7f9f7' }}>
             <div className="max-w-6xl mx-auto flex flex-col items-center gap-5">
@@ -16,7 +18,7 @@ export default function WaitlistCTA() {
                 {/* Subtext */}
                 <p className="text-[#8E8E93]  leading-relaxed max-w-4xl text-[18px]">
                     Don't wait until the exam date is fixed. Join the waitlist now, don't
-                    miss out on early access benefits. Join 1,250+ ambitious families
+                    miss out on early access benefits. Join {displayCount} ambitious families
                     waiting for the best education experience.
                 </p>
 
