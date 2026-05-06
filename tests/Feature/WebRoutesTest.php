@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Enums\UserRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -35,13 +36,13 @@ class WebRoutesTest extends TestCase
     {
         $response = $this->get('/dashboard');
 
-        $response->assertRedirect('/login');
+        $response->assertRedirect(route('login'));
     }
 
     public function test_authenticated_student_is_redirected_to_student_dashboard(): void
     {
         $user = User::factory()->create([
-            'role' => 'student',
+            'role' => UserRole::STUDENT,
         ]);
 
         $response = $this->actingAs($user)->get('/dashboard');
@@ -52,7 +53,7 @@ class WebRoutesTest extends TestCase
     public function test_authenticated_tutor_is_redirected_to_tutor_dashboard(): void
     {
         $user = User::factory()->create([
-            'role' => 'tutor',
+            'role' => UserRole::TUTOR,
         ]);
 
         $response = $this->actingAs($user)->get('/dashboard');
@@ -60,12 +61,10 @@ class WebRoutesTest extends TestCase
         $response->assertRedirect(route('tutor.dashboard'));
     }
 
-
-
     public function test_authenticated_user_is_redirected_from_login(): void
     {
         $user = User::factory()->create([
-            'role' => 'student',
+            'role' => UserRole::STUDENT,
         ]);
 
         $response = $this->actingAs($user)->get('/login');
@@ -76,7 +75,7 @@ class WebRoutesTest extends TestCase
     public function test_authenticated_user_is_redirected_from_register(): void
     {
         $user = User::factory()->create([
-            'role' => 'student',
+            'role' => UserRole::STUDENT,
         ]);
 
         $response = $this->actingAs($user)->get('/register');

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Enums\UserRole;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -32,7 +33,7 @@ class RegisteredTutorController extends Controller
             'name' => $request->fullName,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role' => 'tutor',
+            'role' => UserRole::TUTOR,
             'country' => $request->country,
             'referral_code' => $request->referralCode,
             'bio' => $request->bio,

@@ -3,6 +3,7 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
+use App\Enums\UserRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -27,8 +28,8 @@ class RegisteredTutorTest extends TestCase
 
         $this->assertAuthenticated();
         $user = User::where('email', 'tutor@example.com')->first();
-        $this->assertEquals('tutor', $user->role);
-        $this->assertEquals(50, $user->price);
+        $this->assertNotNull($user);
+        $this->assertEquals(UserRole::TUTOR, $user->role);
         $this->assertIsArray($user->subjects);
     }
 

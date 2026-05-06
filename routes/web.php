@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\WaitlistController;
 use App\Models\WaitlistEntry;
+use App\Enums\UserRole;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -92,11 +93,11 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', function () {
         $user = auth()->user();
 
-        if ($user->role === 'student') {
+        if ($user->role === UserRole::STUDENT) {
             return redirect()->route('student.dashboard');
         }
 
-        if ($user->role === 'tutor') {
+        if ($user->role === UserRole::TUTOR) {
             return redirect()->route('tutor.dashboard');
         }
 

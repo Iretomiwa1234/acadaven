@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Enums\UserRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -13,7 +14,7 @@ class RoleMiddlewareTest extends TestCase
     public function test_student_cannot_access_tutor_dashboard(): void
     {
         $user = User::factory()->create([
-            'role' => 'student',
+            'role' => UserRole::STUDENT,
         ]);
 
         $response = $this->actingAs($user)->get(route('tutor.dashboard'));
@@ -24,7 +25,7 @@ class RoleMiddlewareTest extends TestCase
     public function test_tutor_cannot_access_student_dashboard(): void
     {
         $user = User::factory()->create([
-            'role' => 'tutor',
+            'role' => UserRole::TUTOR,
         ]);
 
         $response = $this->actingAs($user)->get(route('student.dashboard'));
@@ -35,7 +36,7 @@ class RoleMiddlewareTest extends TestCase
     public function test_student_can_access_student_dashboard(): void
     {
         $user = User::factory()->create([
-            'role' => 'student',
+            'role' => UserRole::STUDENT,
         ]);
 
         $response = $this->actingAs($user)->get(route('student.dashboard'));
@@ -46,7 +47,7 @@ class RoleMiddlewareTest extends TestCase
     public function test_tutor_can_access_tutor_dashboard(): void
     {
         $user = User::factory()->create([
-            'role' => 'tutor',
+            'role' => UserRole::TUTOR,
         ]);
 
         $response = $this->actingAs($user)->get(route('tutor.dashboard'));
