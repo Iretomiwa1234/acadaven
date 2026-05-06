@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\RestrictProductionAccess;
 use App\Http\Middleware\StudentMiddleware;
 use App\Http\Middleware\TutorMiddleware;
 use Illuminate\Foundation\Application;
@@ -22,6 +23,10 @@ return Application::configure(basePath: dirname(__DIR__))
         | Web Middleware Stack
         |--------------------------------------------------------------------------
         */
+
+        $middleware->web(prepend: [
+            RestrictProductionAccess::class,
+        ]);
 
         $middleware->web(append: [
             HandleInertiaRequests::class,

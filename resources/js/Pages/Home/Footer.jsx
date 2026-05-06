@@ -109,7 +109,7 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-5 border-t border-white/90 flex flex-col sm:flex-row justify-between items-center gap-3">
         <p className="text-white/90 text-sm">
-          © 2027 Acadaven, All rights reserved.
+          © 2026 Acadaven, All rights reserved.
         </p>
         <div className="flex items-center gap-5">
           <span className="text-white/90 text-sm flex items-center gap-1.5">
