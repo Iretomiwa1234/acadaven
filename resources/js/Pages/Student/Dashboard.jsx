@@ -6,9 +6,9 @@ import {
     Video,
 } from "lucide-react";
 
-import DashboardLayout from "@/components/DashboardLayout";
-import DashboardHero from "@/components/DashboardHero";
-import UpcomingSessions from "@/components/UpcomingSessions";
+import DashboardLayout from "@/Components/DashboardLayout";
+import DashboardHero from "@/Components/DashboardHero";
+import UpcomingSessions from "@/Components/UpcomingSessions";
 
 const quickActions = [
     {

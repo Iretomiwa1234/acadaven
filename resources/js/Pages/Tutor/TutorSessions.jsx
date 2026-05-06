@@ -6,6 +6,13 @@ import RescheduleDialog from "@/Components/RescheduleDialog";
 import RateStudentDialog from "@/Components/RateStudent";
 import TutorDisputeDialog from "@/Components/TutorDisputeDialog";
 import { Button } from "@/Components/ui/button";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/Components/ui/select";
 
 const mockSessions = [
     { id: 1, student: "Dr. Ngozi Eze", initials: "DNE", subject: "Mathematics", date: "2026-03-10", time: "14:00", price: 600, status: "upcoming", tags: ["Reschedule"] },
@@ -103,16 +110,19 @@ const TutorSessions = () => {
                     <p className="text-muted-foreground text-sm mt-1">Manage your teaching sessions</p>
                 </div>
 
-                <div>
-                    <select
-                        value={filter}
-                        onChange={(e) => setFilter(e.target.value)}
-                        className="h-10 px-4 rounded-lg border border-border bg-card text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
-                    >
-                        {FILTERS.map((f) => (
-                            <option key={f}>{f}</option>
-                        ))}
-                    </select>
+                <div className="w-full max-w-[200px]">
+                    <Select value={filter} onValueChange={setFilter}>
+                        <SelectTrigger className="w-full bg-card">
+                            <SelectValue placeholder="Select Filter" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {FILTERS.map((f) => (
+                                <SelectItem key={f} value={f}>
+                                    {f}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
                 </div>
 
                 <div className="space-y-8">
