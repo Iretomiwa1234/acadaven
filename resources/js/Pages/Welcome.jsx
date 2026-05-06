@@ -41,16 +41,16 @@ const links = [
 ]
 
 const buttons = [
-    { label: 'Login', href: '#' },
-    { label: 'Join Waitlist', href: '#' },
+    { label: 'Login', href: '/login' },
+    { label: 'Join Waitlist', href: '/' },
 ]
 
 const footerLinks = {
     features: [
-        'About Us',
-        'Referrals',
-        'Join Waitlist',
-        'Contact',
+        { label: 'About Us', href: '/home' },
+        { label: 'Referrals', href: '/referrals' },
+        { label: 'Join Waitlist', href: '/join-waitlist' },
+        { label: 'Contact', href: '/contact' },
     ],
 }
 

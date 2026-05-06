@@ -44,6 +44,10 @@ class RegisteredTutorController extends Controller
 
         Auth::login($user);
 
-        return response()->json(['message' => 'Registration successful']);
+        return redirect()->route('loader', [
+            'next' => route('tutor.settings'),
+            'signup' => '1',
+            'name' => $user->name,
+        ]);
     }
 }

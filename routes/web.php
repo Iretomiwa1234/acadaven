@@ -21,6 +21,10 @@ Route::get('/', function () {
     ]);
 });
 
+Route::get('/home', fn () =>
+    Inertia::render('Home')
+);
+
 /*
 |--------------------------------------------------------------------------
 | Auth Pages (Inertia)
@@ -47,13 +51,17 @@ Route::get('/reset-password', fn () =>
     Inertia::render('Auth/ResetPassword')
 );
 
+Route::get('/loader', fn () =>
+    Inertia::render('Loader')
+)->name('loader');
+
 /*
 |--------------------------------------------------------------------------
 | Protected Routes
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth'])->group(function () {
 
     /*
     |--------------------------------------
@@ -93,7 +101,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/feed', fn () => Inertia::render('Student/Dashboard'))->name('feed');
         Route::get('/progress', fn () => Inertia::render('Student/Dashboard'))->name('progress');
         Route::get('/tutors', fn () => Inertia::render('Student/Dashboard'))->name('tutors');
-        Route::get('/sessions', fn () => Inertia::render('Student/Dashboard'))->name('sessions');
+        Route::get('/sessions', fn () => Inertia::render('Student/StudentSessions'))->name('sessions');
         Route::get('/exam-practice', fn () => Inertia::render('Student/Dashboard'))->name('exam-practice');
         Route::get('/wallet', fn () => Inertia::render('Student/Dashboard'))->name('wallet');
         Route::get('/refer', fn () => Inertia::render('Student/Dashboard'))->name('refer');
@@ -116,12 +124,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // placeholders
         Route::get('/feed', fn () => Inertia::render('Tutor/Dashboard'))->name('feed');
-        Route::get('/sessions', fn () => Inertia::render('Tutor/Dashboard'))->name('sessions');
+        Route::get('/sessions', fn () => Inertia::render('Tutor/TutorSessions'))->name('sessions');
         Route::get('/students', fn () => Inertia::render('Tutor/Dashboard'))->name('students');
         Route::get('/earnings', fn () => Inertia::render('Tutor/Dashboard'))->name('earnings');
         Route::get('/verification', fn () => Inertia::render('Tutor/Dashboard'))->name('verification');
         Route::get('/refer', fn () => Inertia::render('Tutor/Dashboard'))->name('refer');
     });
+
+    Route::get('/live-class/{id}', fn () => Inertia::render('LiveClass'))->name('live-class');
 });
 
 /*

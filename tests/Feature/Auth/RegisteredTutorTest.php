@@ -22,8 +22,8 @@ class RegisteredTutorTest extends TestCase
             'price' => 50,
         ]);
 
-        $response->assertStatus(200);
-        $response->assertJson(['message' => 'Registration successful']);
+        $response->assertRedirect();
+        $response->assertSessionHasNoErrors();
 
         $this->assertAuthenticated();
         $user = User::where('email', 'tutor@example.com')->first();

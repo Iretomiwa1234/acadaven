@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { router, useForm } from "@inertiajs/react";
-import { ArrowLeft, ArrowRight, Star, Loader2 } from "lucide-react";
+import { useState, useEffect } from "react";
+import { router, useForm, usePage } from "@inertiajs/react";
+import { ArrowLeft, ArrowRight, Star, Loader2, Eye, EyeOff } from "lucide-react";
 
 import { Card, CardContent } from "@/Components/ui/card";
 import { Button } from "@/Components/ui/button";
@@ -57,10 +57,10 @@ const subjectsList = [
 
 const ProgressBar = ({ current }) => (
   <div className="flex items-center gap-1.5">
-    {[0, 1, 2].map((i) => (
+    {[0, 1].map((i) => (
       <div
         key={i}
-        className={`h-2 w-10 rounded-full ${i <= current ? "bg-primary" : "bg-muted"
+        className={`h-2 w-12 rounded-full ${i <= current ? "bg-primary" : "bg-muted"
           }`}
       />
     ))}
@@ -69,6 +69,14 @@ const ProgressBar = ({ current }) => (
 
 export default function TutorRegistration() {
   const [step, setStep] = useState(0);
+  const [showPassword, setShowPassword] = useState(false);
+  const { props } = usePage();
+
+  useEffect(() => {
+    if (props.success) {
+      setStep(2);
+    }
+  }, [props.success]);
 
   const { data, setData, post, processing, errors } = useForm({
     fullName: "",
@@ -111,23 +119,30 @@ export default function TutorRegistration() {
       <Card className="w-full max-w-lg rounded-2xl shadow-lg">
         <CardContent className="p-8">
 
-          {/* Header */}
-          <div className="flex items-center justify-between mb-8">
-            <button
-              onClick={() =>
-                step > 0 ? setStep(step - 1) : window.history.back()
-              }
-              className="text-muted-foreground hover:text-foreground"
-            >
-              <ArrowLeft className="h-5 w-5" />
-            </button>
+          {/* Header - Only show for step 0 and 1 */}
+          {step < 2 && (
+            <div className="flex items-center justify-between mb-8">
+              <button
+                onClick={() =>
+                  step > 0 ? setStep(step - 1) : window.history.back()
+                }
+                className="text-muted-foreground hover:text-foreground"
+              >
+                <ArrowLeft className="h-5 w-5" />
+              </button>
 
-            <ProgressBar current={step} />
+              <ProgressBar current={step} />
 
-            <span className="text-sm text-muted-foreground">
-              Step {step + 1}/3
-            </span>
-          </div>
+              <span className="text-sm text-muted-foreground">
+                Step {step + 1}/2
+              </span>
+            </div>
+          )}
+
+          {/* Final step header placeholder */}
+          {step === 2 && (
+            <div className="h-5 mb-8" />
+          )}
 
           <h1 className="text-2xl font-bold mb-1">
             Tutor Registration
@@ -137,7 +152,7 @@ export default function TutorRegistration() {
             {steps[step].label}
           </p>
 
-          {/* STEP 1 */}
+          {/* STEP 1: Personal Info */}
           {step === 0 && (
             <div className="space-y-5">
 
@@ -165,13 +180,27 @@ export default function TutorRegistration() {
 
               <div className="space-y-2">
                 <Label>Password</Label>
-                <Input
-                  type="password"
-                  value={data.password}
-                  onChange={(e) =>
-                    update("password", e.target.value)
-                  }
-                />
+                <div className="relative">
+                  <Input
+                    type={showPassword ? "text" : "password"}
+                    value={data.password}
+                    onChange={(e) =>
+                      update("password", e.target.value)
+                    }
+                    className="pr-10"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
+                  </button>
+                </div>
                 {errors.password && <p className="text-xs text-destructive mt-1">{errors.password}</p>}
               </div>
 
@@ -221,7 +250,7 @@ export default function TutorRegistration() {
             </div>
           )}
 
-          {/* STEP 2 */}
+          {/* STEP 2: Professional Details */}
           {step === 1 && (
             <div className="space-y-5">
 
@@ -255,8 +284,6 @@ export default function TutorRegistration() {
                         className={`px-3 py-1.5 rounded-full border text-sm ${isSelected
                           ? "border-primary bg-primary/10 text-primary"
                           : "border-border bg-muted text-muted-foreground"
-                            ? "border-primary bg-primary/10 text-primary"
-                            : "border-border bg-muted text-muted-foreground"
                           }`}
                       >
                         <Star className="h-3 w-3 inline mr-1" />
@@ -302,7 +329,7 @@ export default function TutorRegistration() {
                   </>
                 ) : (
                   <>
-                    Continue
+                    Submit
                     <ArrowRight className="h-4 w-4 ml-1" />
                   </>
                 )}
@@ -311,7 +338,7 @@ export default function TutorRegistration() {
             </div>
           )}
 
-          {/* STEP 3 */}
+          {/* STEP 3: Welcome Screen */}
           {step === 2 && (
             <div className="flex flex-col items-center text-center">
 
@@ -336,7 +363,6 @@ export default function TutorRegistration() {
                 My Dashboard
                 <ArrowRight className="h-4 w-4 ml-1" />
               </Button>
-
 
             </div>
           )}

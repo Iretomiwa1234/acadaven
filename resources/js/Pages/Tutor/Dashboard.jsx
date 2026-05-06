@@ -1,61 +1,104 @@
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head } from '@inertiajs/react';
+import {
+    Wallet,
+    TrendingUp,
+    Users,
+    Star,
+} from "lucide-react";
 
-export default function Dashboard() {
+import DashboardLayout from "@/Components/DashboardLayout";
+import DashboardHero from "@/Components/DashboardHero";
+import UpcomingSessions from "@/Components/UpcomingSessions";
+
+const stats = [
+    {
+        label: "Total Earnings",
+        value: "8700 EC",
+        icon: Wallet,
+    },
+    {
+        label: "This Month",
+        value: "2000 EC",
+        icon: TrendingUp,
+    },
+    {
+        label: "Active Students",
+        value: "2",
+        icon: Users,
+    },
+    {
+        label: "Avg. Rating",
+        value: "3.9",
+        icon: Star,
+    },
+];
+
+const sessions = [
+    {
+        name: "Adeniji Adebayo",
+        subject: "Mathematics",
+        datetime: "2026-03-10 at 14:00",
+        price: 600,
+        initials: "DNE",
+    },
+    {
+        name: "Wura Adebisi",
+        subject: "Mathematics",
+        datetime: "2026-03-10 at 14:00",
+        price: 500,
+        initials: "DNE",
+    },
+    {
+        name: "Chinaza Ebere",
+        subject: "Mathematics",
+        datetime: "2026-03-10 at 14:00",
+        price: 900,
+        initials: "DNE",
+    },
+];
+
+const TutorDashboard = () => {
     return (
-        <AuthenticatedLayout
-            header={
-                <h2 className="text-xl font-semibold leading-tight text-gray-800">
-                    Tutor Dashboard
-                </h2>
-            }
+        <DashboardLayout
+            role="tutor"
+            userName="Abdullah"
         >
-            <Head title="Tutor Dashboard" />
+            <div className="space-y-6">
+                <DashboardHero
+                    title="Welcome back, Abdullah!"
+                    subtitle="Tutor Dashboard"
+                />
 
-            <div className="py-12">
-                <div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
-                    <div className="overflow-hidden bg-white shadow-sm sm:rounded-lg">
-                        <div className="p-6 text-gray-900">
-                            Welcome back, Professor! Manage your sessions and students here.
-                        </div>
-                    </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {stats.map((s) => {
+                        const Icon = s.icon;
 
-                    <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-4">
-                        {/* Stats Cards */}
-                        <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-                            <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider">Total Earnings</h3>
-                            <p className="mt-2 text-2xl font-bold text-primary">₦0.00</p>
-                        </div>
-                        <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-                            <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider">Active Students</h3>
-                            <p className="mt-2 text-2xl font-bold text-primary">0</p>
-                        </div>
-                        <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-                            <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider">Sessions This Week</h3>
-                            <p className="mt-2 text-2xl font-bold text-primary">0</p>
-                        </div>
-                        <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-                            <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider">Rating</h3>
-                            <p className="mt-2 text-2xl font-bold text-primary">N/A</p>
-                        </div>
-                    </div>
+                        return (
+                            <div
+                                key={s.label}
+                                className="bg-card rounded-2xl border border-border p-6 flex items-center gap-4"
+                            >
+                                <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                                    <Icon className="h-6 w-6" />
+                                </div>
 
-                    <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-                        <div className="rounded-xl bg-white p-6 shadow-sm border border-gray-100">
-                            <h3 className="text-lg font-semibold text-gray-800 mb-4">Upcoming Sessions</h3>
-                            <div className="flex flex-col gap-3">
-                                <p className="text-sm text-gray-500 italic">No upcoming sessions scheduled.</p>
+                                <div>
+                                    <p className="text-2xl font-bold">
+                                        {s.value}
+                                    </p>
+
+                                    <p className="text-sm text-muted-foreground">
+                                        {s.label}
+                                    </p>
+                                </div>
                             </div>
-                        </div>
-                        <div className="rounded-xl bg-white p-6 shadow-sm border border-gray-100">
-                            <h3 className="text-lg font-semibold text-gray-800 mb-4">Recent Inquiries</h3>
-                            <div className="flex flex-col gap-3">
-                                <p className="text-sm text-gray-500 italic">No new student inquiries.</p>
-                            </div>
-                        </div>
-                    </div>
+                        );
+                    })}
                 </div>
+
+                <UpcomingSessions sessions={sessions} />
             </div>
-        </AuthenticatedLayout>
+        </DashboardLayout>
     );
-}
+};
+
+export default TutorDashboard;

@@ -22,8 +22,8 @@ class RegisteredStudentTest extends TestCase
             'timezone' => 'UTC',
         ]);
 
-        $response->assertStatus(200);
-        $response->assertJson(['message' => 'Registration successful']);
+        $response->assertRedirect();
+        $response->assertSessionHasNoErrors();
 
         $this->assertAuthenticated();
         $user = User::where('email', 'student@example.com')->first();

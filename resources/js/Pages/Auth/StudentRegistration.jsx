@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { router, useForm } from "@inertiajs/react";
-import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
+import { useState, useEffect } from "react";
+import { router, useForm, usePage } from "@inertiajs/react";
+import { ArrowLeft, ArrowRight, Loader2, Eye, EyeOff } from "lucide-react";
 
 import { Card, CardContent } from "@/Components/ui/card";
 import { Button } from "@/Components/ui/button";
@@ -58,15 +58,14 @@ const timezones = [
     "UTC+01:00",
     "UTC+02:00",
     "UTC+03:00",
-    "UTC+01:00",
 ];
 
 const ProgressBar = ({ current }) => (
     <div className="flex items-center gap-2">
-        {[0, 1, 2].map((i) => (
+        {[0, 1].map((i) => (
             <div
                 key={i}
-                className={`h-2 w-10 rounded-full transition-colors ${i <= current ? "bg-primary" : "bg-muted"
+                className={`h-2 w-12 rounded-full transition-colors ${i <= current ? "bg-primary" : "bg-muted"
                     }`}
             />
         ))}
@@ -75,6 +74,14 @@ const ProgressBar = ({ current }) => (
 
 export default function StudentRegistration() {
     const [step, setStep] = useState(0);
+    const [showPassword, setShowPassword] = useState(false);
+    const { props } = usePage();
+
+    useEffect(() => {
+        if (props.success) {
+            setStep(2);
+        }
+    }, [props.success]);
 
     const { data, setData, post, processing, errors } = useForm({
         fullName: "",
@@ -113,23 +120,30 @@ export default function StudentRegistration() {
             <Card className="w-full max-w-lg">
                 <CardContent className="p-8">
 
-                    {/* Header */}
-                    <div className="flex items-center justify-between mb-8">
-                        <button
-                            onClick={() =>
-                                step > 0 ? setStep(step - 1) : window.history.back()
-                            }
-                            className="text-muted-foreground hover:text-foreground"
-                        >
-                            <ArrowLeft className="h-5 w-5" />
-                        </button>
+                    {/* Header - Only show for step 0 and 1 */}
+                    {step < 2 && (
+                        <div className="flex items-center justify-between mb-8">
+                            <button
+                                onClick={() =>
+                                    step > 0 ? setStep(step - 1) : window.history.back()
+                                }
+                                className="text-muted-foreground hover:text-foreground"
+                            >
+                                <ArrowLeft className="h-5 w-5" />
+                            </button>
 
-                        <ProgressBar current={step} />
+                            <ProgressBar current={step} />
 
-                        <span className="text-sm text-muted-foreground">
-                            Step {step + 1}/3
-                        </span>
-                    </div>
+                            <span className="text-sm text-muted-foreground">
+                                Step {step + 1}/2
+                            </span>
+                        </div>
+                    )}
+
+                    {/* Final step header (optional, for spacing consistency) */}
+                    {step === 2 && (
+                        <div className="h-5 mb-8" />
+                    )}
 
                     <h1 className="text-2xl font-bold mb-2">
                         Student Registration
@@ -139,7 +153,7 @@ export default function StudentRegistration() {
                         {steps[step].label}
                     </p>
 
-                    {/* STEP 1 */}
+                    {/* STEP 1: Personal Info */}
                     {step === 0 && (
                         <div className="space-y-5">
                             <div>
@@ -167,16 +181,30 @@ export default function StudentRegistration() {
                                 {errors.email && <p className="text-xs text-destructive mt-1">{errors.email}</p>}
                             </div>
 
-                            <div>
+                            <div className="space-y-2">
                                 <Label>Password</Label>
-                                <Input
-                                    type="password"
-                                    value={data.password}
-                                    onChange={(e) =>
-                                        updateField("password", e.target.value)
-                                    }
-                                    placeholder="********"
-                                />
+                                <div className="relative">
+                                    <Input
+                                        type={showPassword ? "text" : "password"}
+                                        value={data.password}
+                                        onChange={(e) =>
+                                            updateField("password", e.target.value)
+                                        }
+                                        placeholder="********"
+                                        className="pr-10"
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowPassword(!showPassword)}
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                                    >
+                                        {showPassword ? (
+                                            <EyeOff className="h-4 w-4" />
+                                        ) : (
+                                            <Eye className="h-4 w-4" />
+                                        )}
+                                    </button>
+                                </div>
                                 {errors.password && <p className="text-xs text-destructive mt-1">{errors.password}</p>}
                             </div>
 
@@ -224,10 +252,9 @@ export default function StudentRegistration() {
                         </div>
                     )}
 
-                    {/* STEP 2 */}
+                    {/* STEP 2: Education Details */}
                     {step === 1 && (
                         <div className="space-y-5">
-
                             <div>
                                 <Label>Education Level</Label>
                                 <Select
@@ -306,7 +333,7 @@ export default function StudentRegistration() {
                                     </>
                                 ) : (
                                     <>
-                                        Continue
+                                        Submit
                                         <ArrowRight className="ml-2 h-4 w-4" />
                                     </>
                                 )}
@@ -314,7 +341,7 @@ export default function StudentRegistration() {
                         </div>
                     )}
 
-                    {/* STEP 3 */}
+                    {/* STEP 3: Welcome Screen */}
                     {step === 2 && (
                         <div className="flex flex-col items-center text-center">
 
@@ -334,8 +361,7 @@ export default function StudentRegistration() {
 
                             <Button
                                 className="w-full"
-                                onClick={() => router.visit(`/loader?signup=1&name=${encodeURIComponent(data.fullName)}`)}
-                            // onClick={() => router.visit("/student/settings")}
+                                onClick={() => router.visit(`/loader?next=/student/settings&signup=1&name=${encodeURIComponent(data.fullName)}`)}
                             >
                                 My Dashboard
                                 <ArrowRight className="ml-2 h-4 w-4" />
