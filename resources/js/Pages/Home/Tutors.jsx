@@ -42,7 +42,9 @@ const tutors = [
 
 export default function Tutors() {
   return (
-    <section className="py-20 bg-[#f6f8f6]">
+    <section
+        id="tutors"
+        className="py-20 bg-[#f6f8f6]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
 
         {/* Header */}
