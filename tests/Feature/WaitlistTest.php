@@ -65,7 +65,7 @@ class WaitlistTest extends TestCase
     {
         $this->post(route('waitlist.join'), [
             'email' => 'user@example.com',
-            'ref' => 'invalidcode',
+            'ref' => 'badcode1',
         ]);
 
         $entry = WaitlistEntry::where('email', 'user@example.com')->first();
@@ -148,11 +148,24 @@ class WaitlistTest extends TestCase
 
     public function test_waitlist_count_endpoint(): void
     {
+        config()->set('waitlist.count_padding', 0);
+
         WaitlistEntry::factory()->create(['email' => 'one@example.com']);
         WaitlistEntry::factory()->create(['email' => 'two@example.com']);
 
         $response = $this->getJson(route('waitlist.count'));
         $response->assertOk()->assertJson(['count' => 2]);
+    }
+
+    public function test_waitlist_count_with_padding(): void
+    {
+        config()->set('waitlist.count_padding', 500);
+
+        WaitlistEntry::factory()->create(['email' => 'one@example.com']);
+        WaitlistEntry::factory()->create(['email' => 'two@example.com']);
+
+        $response = $this->getJson(route('waitlist.count'));
+        $response->assertOk()->assertJson(['count' => 502]);
     }
 
     public function test_referral_route_redirects_with_ref_code(): void
