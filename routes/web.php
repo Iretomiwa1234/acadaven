@@ -70,6 +70,10 @@ Route::get('/auth/verify-email', fn () =>
     Inertia::render('Auth/VerifyEmail')
 );
 
+Route::get('/debug-test', function () {
+    return 'debug route works';
+});
+
 Route::get('/reset-password', fn () =>
     Inertia::render('Auth/ResetPassword')
 );
