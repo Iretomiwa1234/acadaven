@@ -15,6 +15,14 @@ use Inertia\Inertia;
 |--------------------------------------------------------------------------
 */
 
+Route::get('/fix-sessions', function () {
+    Artisan::call('session:table');
+    Artisan::call('migrate', ['--force' => true]);
+    Artisan::call('optimize:clear']);
+
+    return 'done';
+});
+
 // Landing page
 Route::get('/', function () {
     try {
